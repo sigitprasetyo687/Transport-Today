@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transport Today - Concierge HARRIS Hotel Gubeng Surabaya</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+  <style>
+    :root {
+      --harris-orange: #F37021;
+      --harris-orange-dark: #d95a0e;
+      --harris-orange-light: #fff3eb;
+      --pickup-blue: #0284c7;
+      --pickup-blue-light: #f0f9ff;
+      --wa-green: #16a34a;
+      --wa-green-dark: #15803d;
+      --dark-bg: #0f172a;
+      --light-bg: #f1f5f9;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background-color: var(--dark-bg); color: var(--text-main); min-height: 100vh; overflow-x: hidden; }
+    .screen { display: none; min-height: 100vh; width: 100%; animation: fadeInScreen 0.45s ease forwards; }
+    .screen.active { display: flex; }
+    @keyframes fadeInScreen { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: scale(1); } }
+
+    /* TAMPILAN 1: BUKA KUNCI */
+    #lock-screen { flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at top right, #2a1810, #0f172a 60%); color: white; padding: 24px; }
+    .lock-container { width: 100%; max-width: 360px; text-align: center; background: rgba(30, 41, 59, 0.78); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.1); border-radius: 28px; padding: 34px 26px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+    .hotel-badge { display: inline-block; background: rgba(243,112,33,0.18); color: var(--harris-orange); border: 1px solid rgba(243,112,33,0.4); padding: 6px 14px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; margin-bottom: 16px; }
+    .lock-time { font-size: 52px; font-weight: 800; line-height: 1; margin-bottom: 6px; }
+    .lock-date { font-size: 14px; color: #94a3b8; margin-bottom: 24px; }
+    .pin-prompt { font-size: 13px; color: #cbd5e1; margin-bottom: 14px; }
+    .pin-dots { display: flex; justify-content: center; gap: 14px; margin-bottom: 22px; }
+    .pin-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #64748b; transition: all 0.2s; }
+    .pin-dot.filled { background: var(--harris-orange); border-color: var(--harris-orange); transform: scale(1.15); box-shadow: 0 0 12px rgba(243,112,33,0.6); }
+    .pin-dots.shake { animation: shake 0.4s ease; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 50%{transform:translateX(8px)} 75%{transform:translateX(-8px)} }
+    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    .key-btn { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); color: white; font-size: 20px; font-weight: 600; height: 56px; border-radius: 16px; cursor: pointer; transition: 0.15s; }
+    .key-btn:hover { background: rgba(243,112,33,0.25); border-color: rgba(243,112,33,0.5); }
+    .key-btn.action { font-size: 13px; color: #94a3b8; }
+    .pin-hint { font-size: 12px; color: #64748b; }
+    .pin-hint strong { color: var(--harris-orange); }
+
+    /* TAMPILAN 2: WELCOME ANIMASI */
+    #welcome-screen { flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(135deg, #0f172a 0%, #1e1b2e 50%, #2b1408 100%); color: white; padding: 32px; text-align: center; position: relative; overflow: hidden; }
+    .glow-circle { position: absolute; width: 420px; height: 420px; background: radial-gradient(circle, rgba(243,112,33,0.25) 0%, transparent 70%); border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%,-50%); animation: pulseGlow 4s infinite ease-in-out; pointer-events: none; }
+    @keyframes pulseGlow { 0%,100%{transform:translate(-50%,-50%) scale(1);opacity:0.7} 50%{transform:translate(-50%,-50%) scale(1.2);opacity:1} }
+    .welcome-content { position: relative; z-index: 2; max-width: 780px; }
+    .welcome-sub { font-size: 14px; text-transform: uppercase; letter-spacing: 4px; color: var(--harris-orange); font-weight: 700; margin-bottom: 16px; opacity: 0; animation: slideUpFade 0.8s ease forwards 0.2s; }
+    .welcome-title { font-size: clamp(28px, 5vw, 52px); font-weight: 800; line-height: 1.2; margin-bottom: 18px; background: linear-gradient(to right, #ffffff, #fed7aa, #F37021); -webkit-background-clip: text; -webkit-text-fill-color: transparent; opacity: 0; animation: slideUpFade 0.9s ease forwards 0.5s; }
+    .welcome-typewriter-wrap { display: inline-block; margin-bottom: 36px; opacity: 0; animation: fadeInSimple 0.5s ease forwards 1.1s; }
+    .welcome-typewriter { font-size: clamp(16px, 2.5vw, 22px); color: #cbd5e1; font-weight: 500; overflow: hidden; border-right: 3px solid var(--harris-orange); white-space: nowrap; margin: 0 auto; width: 0; animation: typing 2.2s steps(44, end) forwards 1.2s, blinkCaret 0.75s step-end infinite; }
+    @keyframes slideUpFade { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeInSimple { to{opacity:1} }
+    @keyframes typing { from{width:0} to{width:100%} }
+    @keyframes blinkCaret { from,to{border-color:transparent} 50%{border-color:var(--harris-orange)} }
+    .welcome-btn-wrap { opacity: 0; animation: slideUpFade 0.8s ease forwards 2.1s; }
+    .btn-primary-orange { background: var(--harris-orange); color: white; border: none; padding: 16px 34px; border-radius: 14px; font-size: 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 10px 25px rgba(243,112,33,0.4); transition: 0.25s; }
+    .btn-primary-orange:hover { background: var(--harris-orange-dark); transform: translateY(-2px); }
+
+    /* TAMPILAN 3: DASHBOARD */
+    #main-screen { flex-direction: column; background-color: var(--light-bg); color: var(--text-main); }
+    .navbar { background: white; border-bottom: 1px solid #e2e8f0; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 20; }
+    .nav-brand { display: flex; align-items: center; gap: 12px; }
+    .nav-logo { width: 40px; height: 40px; border-radius: 12px; background: var(--harris-orange); color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; }
+    .nav-title h1 { font-size: 16px; font-weight: 800; }
+    .nav-title p { font-size: 12px; color: var(--text-muted); }
+    .btn-lock-app { background: #f1f5f9; border: 1px solid #cbd5e1; color: var(--text-main); padding: 9px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+    .dashboard-container { max-width: 1360px; width: 100%; margin: 22px auto; padding: 0 16px; display: grid; grid-template-columns: 375px 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 980px) {
+      .dashboard-container { grid-template-columns: 1fr; }
+      .welcome-typewriter { white-space: normal; border-right: none; width: auto; animation: none; }
+    }
+
+    .left-column { display: flex; flex-direction: column; gap: 16px; }
+    .card { background: white; border: 1px solid #e2e8f0; border-radius: 20px; padding: 18px; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
+    .section-tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.5px; margin-bottom: 8px; text-transform: uppercase; }
+    .tag-drop { background: var(--harris-orange-light); color: var(--harris-orange-dark); border: 1px solid rgba(243,112,33,0.3); }
+    .tag-pickup { background: var(--pickup-blue-light); color: var(--pickup-blue); border: 1px solid rgba(2,132,199,0.3); }
+    .card-header { margin-bottom: 12px; }
+    .card-header h2 { font-size: 16px; font-weight: 700; margin-bottom: 3px; }
+    .card-header p { font-size: 12px; color: var(--text-muted); }
+
+    .airline-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .airline-pill { background: #f8fafc; border: 1px solid #cbd5e1; color: var(--text-main); font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 8px; cursor: pointer; transition: 0.15s; }
+    .airline-pill:hover, .airline-pill.active { background: var(--harris-orange); border-color: var(--harris-orange); color: white; }
+    .airline-pill.blue:hover, .airline-pill.blue.active { background: var(--pickup-blue); border-color: var(--pickup-blue); color: white; }
+
+    .field-label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+    .manual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .input-field { padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 13px; font-weight: 600; outline: none; width: 100%; }
+    .input-field:focus { border-color: var(--harris-orange); }
+    .input-field.blue:focus { border-color: var(--pickup-blue); }
+    .btn-orange-sm { background: var(--harris-orange); color: white; border: none; padding: 11px 14px; border-radius: 11px; font-size: 13px; font-weight: 700; cursor: pointer; width: 100%; transition: 0.15s; }
+    .btn-orange-sm:hover { background: var(--harris-orange-dark); }
+
+    .btn-blue-sm { background: var(--pickup-blue); color: white; border: none; padding: 11px 14px; border-radius: 11px; font-size: 13px; font-weight: 700; cursor: pointer; width: 100%; transition: 0.15s; }
+    .btn-blue-sm:hover { background: #0369a1; }
+
+    .sub-divider { margin: 14px 0 12px 0; padding-top: 14px; border-top: 1px dashed #cbd5e1; }
+    .sub-title { font-size: 13px; font-weight: 800; color: var(--text-main); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+
+    .dropzone { border: 2px dashed #cbd5e1; border-radius: 14px; padding: 16px 14px; text-align: center; background: #f8fafc; cursor: pointer; transition: 0.2s; margin-bottom: 10px; }
+    .dropzone-pickup:hover, .dropzone-pickup.dragover { border-color: var(--pickup-blue); background: var(--pickup-blue-light); }
+    .dropzone-icon { font-size: 26px; margin-bottom: 4px; }
+    .dropzone h3 { font-size: 13.5px; font-weight: 700; margin-bottom: 3px; }
+    .dropzone p { font-size: 11.5px; color: var(--text-muted); }
+    .format-badges { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+    .badge-fmt { background: white; border: 1px solid #e2e8f0; padding: 2px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 700; color: var(--pickup-blue); }
+
+    .progress-wrap { display: none; margin-bottom: 10px; }
+    .progress-label { font-size: 11.5px; font-weight: 600; margin-bottom: 4px; display: flex; justify-content: space-between; }
+    .progress-bar-bg { height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-bar-fill.pickup { height: 100%; width: 0%; background: var(--pickup-blue); transition: width 0.2s; }
+
+    .file-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    .file-item { display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; font-size: 12px; }
+    .file-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
+    .file-status { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+    .status-processing { background: #fef3c7; color: #b45309; }
+    .status-done { background: #d1fae5; color: #065f46; }
+    .status-warn { background: #ffedd5; color: #9a3412; }
+    .status-error { background: #fee2e2; color: #991b1b; }
+
+    .btn-secondary { background: white; border: 1px solid #cbd5e1; color: var(--text-main); padding: 10px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 600; cursor: pointer; width: 100%; }
+    .btn-secondary:hover { background: #f8fafc; }
+
+    details.debug-box { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; font-size: 12px; }
+    details.debug-box summary { cursor: pointer; font-weight: 700; color: var(--text-muted); }
+    .debug-textarea { width: 100%; height: 110px; margin-top: 8px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: monospace; font-size: 11px; resize: vertical; }
+
+    /* RINGKASAN PATOKAN JAM */
+    .jam-summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 720px) { .jam-summary-grid { grid-template-columns: 1fr; } }
+    .jam-summary-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; }
+    .jam-summary-box.drop { border-left: 4px solid var(--harris-orange); }
+    .jam-summary-box.pickup { border-left: 4px solid var(--pickup-blue); }
+    .jam-summary-title { font-size: 12.5px; font-weight: 800; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .jam-chips { display: flex; flex-direction: column; gap: 6px; }
+    .jam-row-chip { display: flex; align-items: center; justify-content: space-between; background: white; border: 1px solid #e2e8f0; border-radius: 9px; padding: 6px 10px; font-size: 12px; }
+    .jam-chip-time { font-weight: 800; color: var(--harris-orange-dark); min-width: 50px; }
+    .jam-summary-box.pickup .jam-chip-time { color: var(--pickup-blue); }
+    .jam-chip-flight { color: var(--text-muted); font-size: 11.5px; font-weight: 600; flex: 1; padding: 0 8px; }
+    .jam-chip-pax { background: #0f172a; color: white; font-weight: 800; font-size: 11.5px; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .jam-empty-note { font-size: 12px; color: var(--text-muted); font-style: italic; }
+
+    /* TABEL OUTPUT & TOOLBAR */
+    .output-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .toolbar-buttons { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .date-picker-wrap { display: inline-flex; align-items: center; gap: 6px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 9px; padding: 5px 10px; font-size: 12px; font-weight: 600; }
+    .date-picker-input { border: none; background: transparent; font-size: 12px; font-weight: 700; color: var(--text-main); outline: none; cursor: pointer; }
+    .btn-mini { padding: 8px 12px; border-radius: 9px; border: 1px solid #cbd5e1; background: white; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s; }
+    .btn-mini:hover { background: #f8fafc; }
+    .btn-mini.wa { background: var(--wa-green); border-color: var(--wa-green); color: white; font-weight: 700; }
+    .btn-mini.wa:hover { background: var(--wa-green-dark); }
+    .btn-mini.wa-img { background: #059669; border-color: #059669; color: white; font-weight: 700; }
+    .btn-mini.wa-img:hover { background: #047857; }
+    .btn-mini.danger:hover { background: #fee2e2; color: var(--danger); border-color: #fca5a5; }
+
+    .sheet-wrapper { background: #050505; padding: 14px; border-radius: 12px; overflow-x: auto; border: 1px solid #262626; }
+    .sheet-top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 4px 12px 4px; border-bottom: 1px solid #262626; margin-bottom: 10px; }
+    .sheet-top-title { color: #ffffff; font-size: 15px; font-weight: 800; letter-spacing: 0.6px; }
+    .sheet-date-info { text-align: right; }
+    .sheet-date-main { color: #fdba74; font-size: 13px; font-weight: 700; }
+    .sheet-date-updated { color: #94a3b8; font-size: 11px; margin-top: 2px; }
+
+    .transport-table { width: 100%; min-width: 720px; border-collapse: collapse; background: #000000; color: #ffffff; font-size: 12px; margin-bottom: 24px; }
+    .transport-table:last-child { margin-bottom: 4px; }
+    .transport-table th, .transport-table td { border: 1px solid #d4d4d8; padding: 6px 8px; text-align: center; height: 32px; vertical-align: middle; }
+    .transport-table tr.section-banner td { font-weight: 700; font-size: 13.5px; letter-spacing: 0.6px; background: #0f0f0f; }
+    .transport-table tr.col-headers th { font-weight: 700; background: #141414; color: #f8fafc; font-size: 11.5px; }
+    .transport-table tr.total-row td { font-weight: 800; background: #111827; color: #93c5fd; }
+
+    .col-no { width: 42px; }
+    .col-flight { width: 122px; }
+    .col-route { width: 100px; }
+    .col-jam { width: 100px; }
+    .col-crew { min-width: 140px; }
+    .col-driver { min-width: 110px; }
+    .col-act { width: 72px; }
+
+    .cell-edit { width: 100%; min-height: 20px; color: #ffffff; text-align: center; font-size: 12px; font-weight: 600; outline: none; line-height: 1.3; white-space: nowrap; padding: 2px 4px; }
+    .cell-edit.jam-highlight { color: #fdba74; font-weight: 800; }
+    .cell-edit:focus { background: rgba(243,112,33,0.25); border-radius: 4px; }
+
+    .row-actions { display: flex; justify-content: center; gap: 4px; }
+    .btn-row-act { background: #1e293b; border: 1px solid #475569; color: #e2e8f0; font-size: 11px; padding: 3px 6px; border-radius: 5px; cursor: pointer; }
+    .btn-row-act:hover { background: var(--harris-orange); border-color: var(--harris-orange); color: white; }
+    .btn-row-del:hover { background: #ef4444; border-color: #ef4444; }
+    .helper-note { font-size: 12px; color: var(--text-muted); margin-top: 10px; line-height: 1.5; }
+
+    @media print {
+      body { background: white; }
+      .navbar, .left-column, .output-toolbar, .helper-note, .col-act, .no-print { display: none !important; }
+      .dashboard-container { display: block; margin: 0; padding: 0; }
+      .card { border: none; box-shadow: none; padding: 0; }
+      .sheet-wrapper { background: white; border: none; padding: 0; }
+      .sheet-top-bar { border-bottom: 2px solid #000000; }
+      .sheet-top-title, .sheet-date-main { color: black; font-weight: 800; }
+      .sheet-date-updated { color: #334155; }
+      .transport-table { background: white; color: black; }
+      .transport-table th, .transport-table td { border: 1px solid #000000; color: black; }
+      .transport-table tr.section-banner td, .transport-table tr.col-headers th, .transport-table tr.total-row td { background: #f1f5f9 !important; color: black !important; }
+      .cell-edit, .cell-edit.jam-highlight { color: black; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TAMPILAN 1: BUKA KUNCI -->
+  <section id="lock-screen" class="screen active">
+    <div class="lock-container">
+      <div class="hotel-badge">HARRIS HOTEL GUBENG</div>
+      <div id="live-time" class="lock-time">00:00</div>
+      <div id="live-date" class="lock-date">Memuat tanggal...</div>
+      <p class="pin-prompt">Masukkan PIN untuk Buka Kunci</p>
+      <div id="pin-dots" class="pin-dots">
+        <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+      </div>
+      <div class="keypad">
+        <button class="key-btn" onclick="pressKey('1')">1</button>
+        <button class="key-btn" onclick="pressKey('2')">2</button>
+        <button class="key-btn" onclick="pressKey('3')">3</button>
+        <button class="key-btn" onclick="pressKey('4')">4</button>
+        <button class="key-btn" onclick="pressKey('5')">5</button>
+        <button class="key-btn" onclick="pressKey('6')">6</button>
+        <button class="key-btn" onclick="pressKey('7')">7</button>
+        <button class="key-btn" onclick="pressKey('8')">8</button>
+        <button class="key-btn" onclick="pressKey('9')">9</button>
+        <button class="key-btn action" onclick="clearPin()">Reset</button>
+        <button class="key-btn" onclick="pressKey('0')">0</button>
+        <button class="key-btn action" onclick="deletePin()">⌫</button>
+      </div>
+      <p class="pin-hint">PIN Default Demo: <strong>1234</strong></p>
+    </div>
+  </section>
+
+  <!-- TAMPILAN 2: WELCOME ANIMASI -->
+  <section id="welcome-screen" class="screen">
+    <div class="glow-circle"></div>
+    <div class="welcome-content">
+      <div class="welcome-sub">Hospitality &amp; Guest Service System</div>
+      <h1 class="welcome-title">Welcome Concierge<br>HARRIS Hotel Gubeng Surabaya</h1>
+      <div class="welcome-typewriter-wrap">
+        <p class="welcome-typewriter">Siap memproses jadwal DROP &amp; PICK UP secara otomatis...</p>
+      </div>
+      <div class="welcome-btn-wrap">
+        <button class="btn-primary-orange" onclick="goToMainScreen()">Masuk ke Input &amp; Tabel Transport <span>→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAMPILAN 3: INPUT DROP MANUAL & UPLOAD + MANUAL PICK UP -->
+  <section id="main-screen" class="screen">
+    <nav class="navbar">
+      <div class="nav-brand">
+        <div class="nav-logo">H</div>
+        <div class="nav-title">
+          <h1>Concierge Transport Sorter</h1>
+          <p>HARRIS Hotel &amp; Conventions Gubeng Surabaya</p>
+        </div>
+      </div>
+      <button class="btn-lock-app" onclick="lockApp()">🔒 Kunci Layar</button>
+    </nav>
+
+    <main class="dashboard-container">
+      <!-- PANEL KIRI -->
+      <div class="left-column">
+
+        <!-- BAGIAN 1: INPUT MANUAL KHUSUS DROP -->
+        <div class="card">
+          <span class="section-tag tag-drop">Bagian 1 • DROP (Input Manual)</span>
+          <div class="card-header">
+            <h2>Input Jadwal DROP</h2>
+            <p>Isi identitas maskapai, jam leaving, jumlah crew, dan nama driver. Otomatis tersusun urut jam.</p>
+          </div>
+
+          <span class="field-label">Pilih Cepat Maskapai:</span>
+          <div class="airline-pills">
+            <button type="button" class="airline-pill active" onclick="pickDropAirline('IP', this)">IP (Pelita)</button>
+            <button type="button" class="airline-pill" onclick="pickDropAirline('GA', this)">GA (Garuda)</button>
+            <button type="button" class="airline-pill" onclick="pickDropAirline('IU', this)">IU (Super Jet)</button>
+            <button type="button" class="airline-pill" onclick="pickDropAirline('JT', this)">JT (Lion)</button>
+            <button type="button" class="airline-pill" onclick="pickDropAirline('ID', this)">ID (Batik)</button>
+            <button type="button" class="airline-pill" onclick="pickDropAirline('QG', this)">QG (Citilink)</button>
+          </div>
+
+          <div class="manual-grid">
+            <div>
+              <span class="field-label">Identitas Flight</span>
+              <input type="text" id="drop-flight" class="input-field" value="IP" placeholder="IP / GA" />
+            </div>
+            <div>
+              <span class="field-label">Jam Leaving</span>
+              <input type="text" id="drop-jam" class="input-field" inputmode="decimal" placeholder="04:40" />
+            </div>
+          </div>
+
+          <div class="manual-grid">
+            <div>
+              <span class="field-label">Crew Ron / Pax</span>
+              <input type="text" id="drop-crew" class="input-field" inputmode="numeric" placeholder="6" />
+            </div>
+            <div>
+              <span class="field-label">Driver</span>
+              <input type="text" id="drop-driver" class="input-field" placeholder="Nama Driver" />
+            </div>
+          </div>
+
+          <button class="btn-orange-sm" onclick="addDropManual()">+ Tambah ke Tabel DROP</button>
+        </div>
+
+        <!-- BAGIAN 2: UPLOAD OTOMATIS + INPUT MANUAL PICK UP -->
+        <div class="card">
+          <span class="section-tag tag-pickup">Bagian 2 • PICK UP (Otomatis &amp; Manual)</span>
+          <div class="card-header">
+            <h2>Upload atau Input PICK UP</h2>
+            <p>Upload file <strong>JPG, PNG, PDF</strong> (termasuk <strong>Garuda XCU</strong>) atau tambahkan secara manual.</p>
+          </div>
+
+          <input type="file" id="file-input-pickup" accept=".jpg,.jpeg,.png,.pdf" multiple hidden />
+          <div id="dropzone-pickup" class="dropzone dropzone-pickup" onclick="document.getElementById('file-input-pickup').click()">
+            <div class="dropzone-icon">🛬</div>
+            <h3>Klik / Seret File PICK UP ke Sini</h3>
+            <p>Garuda (XCU), Lion/Batik, Super Jet &amp; Pelita Air</p>
+            <div class="format-badges">
+              <span class="badge-fmt">JPG</span>
+              <span class="badge-fmt">PNG</span>
+              <span class="badge-fmt">PDF</span>
+            </div>
+          </div>
+
+          <div id="progress-wrap-pickup" class="progress-wrap">
+            <div class="progress-label">
+              <span id="progress-text-pickup">Membaca file PICK UP...</span>
+              <span id="progress-percent-pickup">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div id="progress-bar-fill-pickup" class="progress-bar-fill pickup"></div>
+            </div>
+          </div>
+
+          <div id="file-list-pickup" class="file-list"></div>
+
+          <!-- INPUT MANUAL PICK UP -->
+          <div class="sub-divider">
+            <div class="sub-title">✍️ Input Manual PICK UP</div>
+            <span class="field-label">Pilih Cepat Awalan Maskapai:</span>
+            <div class="airline-pills">
+              <button type="button" class="airline-pill blue" onclick="pickPickupAirline('GA-', this)">GA-</button>
+              <button type="button" class="airline-pill blue" onclick="pickPickupAirline('GA XCU', this)">GA XCU</button>
+              <button type="button" class="airline-pill blue" onclick="pickPickupAirline('IU', this)">IU</button>
+              <button type="button" class="airline-pill blue" onclick="pickPickupAirline('JT', this)">JT</button>
+              <button type="button" class="airline-pill blue" onclick="pickPickupAirline('ID', this)">ID</button>
+              <button type="button" class="airline-pill blue" onclick="pickPickupAirline('IP', this)">IP</button>
+              <button type="button" class="airline-pill blue" onclick="pickPickupAirline('QG', this)">QG</button>
+            </div>
+
+            <div class="manual-grid">
+              <div>
+                <span class="field-label">Flight No</span>
+                <input type="text" id="pickup-flight" class="input-field blue" placeholder="GA-322 / GA XCU" />
+              </div>
+              <div>
+                <span class="field-label">Route</span>
+                <input type="text" id="pickup-route" class="input-field blue" placeholder="CGK-SUB / LOP" />
+              </div>
+            </div>
+
+            <div class="manual-grid">
+              <div>
+                <span class="field-label">Jam Arrival</span>
+                <input type="text" id="pickup-jam" class="input-field blue" inputmode="decimal" placeholder="10:25" />
+              </div>
+              <div>
+                <span class="field-label">Crew Ron / Pax</span>
+                <input type="text" id="pickup-crew" class="input-field blue" placeholder="7 / 2 CKPT/ 4 CABIN" />
+              </div>
+            </div>
+
+            <div style="margin-bottom:10px;">
+              <span class="field-label">Driver (Opsional)</span>
+              <input type="text" id="pickup-driver" class="input-field blue" placeholder="Nama Driver (boleh dikosongkan)" />
+            </div>
+
+            <button class="btn-blue-sm" onclick="addPickupManual()">+ Tambah ke Tabel PICK UP</button>
+          </div>
+
+          <button class="btn-secondary" style="margin-top: 10px;" onclick="loadSampleData()">
+            ✨ Muat Contoh Data (DROP + PICK UP)
+          </button>
+
+          <details id="pickup-manual-details" class="debug-box">
+            <summary>🔍 Cek Hasil Scan OCR / Tempel Teks PICK UP</summary>
+            <textarea id="raw-ocr-box" class="debug-textarea" placeholder="Teks mentah hasil scan OCR file PICK UP muncul di sini."></textarea>
+            <button class="btn-mini" style="width:100%;margin-top:6px;" onclick="processRawPickupBox()">Proses Teks di Atas ke PICK UP</button>
+          </details>
+        </div>
+
+      </div>
+
+      <!-- PANEL KANAN -->
+      <div class="card">
+        <div class="output-toolbar">
+          <div>
+            <h2 style="font-size:17px;font-weight:800;">Output Patokan Jam &amp; Tabel Transport</h2>
+            <p style="font-size:12px;color:var(--text-muted);">
+              DROP: <strong id="count-drop" style="color:var(--harris-orange)">0</strong> jadwal |
+              PICK UP: <strong id="count-pickup" style="color:var(--pickup-blue)">0</strong> jadwal
+            </p>
+          </div>
+          <div class="toolbar-buttons">
+            <label class="date-picker-wrap" title="Ubah Tanggal Tabel">
+              <span>📅</span>
+              <input type="date" id="table-date-input" class="date-picker-input" onchange="updateTableDateDisplay()" />
+            </label>
+            <button class="btn-mini wa" onclick="shareTableTextToWhatsApp()">💬 Tabel Teks WA</button>
+            <button class="btn-mini wa-img" onclick="shareTableImageToWhatsApp()">🖼️ Gambar Tabel WA</button>
+            <button class="btn-mini" onclick="sortAllAndRender()">🕒 Urutkan Jam</button>
+            <button class="btn-mini" onclick="copyToSpreadsheet()">📋 Salin Excel</button>
+            <button class="btn-mini" onclick="exportCSV()">📥 CSV</button>
+            <button class="btn-mini" onclick="window.print()">🖨️ Cetak</button>
+            <button class="btn-mini danger" onclick="clearAllData()">🗑️ Reset</button>
+          </div>
+        </div>
+
+        <!-- RINGKASAN PATOKAN JAM -->
+        <div class="jam-summary-grid no-print">
+          <div class="jam-summary-box drop">
+            <div class="jam-summary-title">
+              <span>🛫 Patokan Jam DROP (Per Jam)</span>
+              <span id="summary-total-drop" style="color:var(--harris-orange-dark);">0 Pax</span>
+            </div>
+            <div id="jam-chips-drop" class="jam-chips"><div class="jam-empty-note">Belum ada jadwal.</div></div>
+          </div>
+          <div class="jam-summary-box pickup">
+            <div class="jam-summary-title">
+              <span>🛬 Patokan Jam PICK UP (Per Jam)</span>
+              <span id="summary-total-pickup" style="color:var(--pickup-blue);">0 Pax</span>
+            </div>
+            <div id="jam-chips-pickup" class="jam-chips"><div class="jam-empty-note">Belum ada jadwal.</div></div>
+          </div>
+        </div>
+
+        <div class="sheet-wrapper">
+          <div class="sheet-top-bar">
+            <div class="sheet-top-title">TRANSPORT TODAY</div>
+            <div class="sheet-date-info">
+              <div id="sheet-date-display" class="sheet-date-main">Tanggal: -</div>
+              <div id="sheet-updated-display" class="sheet-date-updated">Update terakhir: Belum ada perubahan</div>
+            </div>
+          </div>
+
+          <!-- TABEL 1: DROP -->
+          <table class="transport-table" id="table-drop">
+            <thead>
+              <tr class="section-banner"><td colspan="5">DROP</td><td class="col-act no-print"></td></tr>
+              <tr class="col-headers">
+                <th class="col-no">No</th>
+                <th class="col-flight">Nomber Flight</th>
+                <th class="col-jam">Jam</th>
+                <th class="col-crew">Crew Ron (Jumlah Crew)</th>
+                <th class="col-driver">Driver</th>
+                <th class="col-act no-print">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-drop"></tbody>
+          </table>
+
+          <!-- TABEL 2: PICK UP -->
+          <table class="transport-table" id="table-pickup">
+            <thead>
+              <tr class="section-banner"><td colspan="6">PICK UP</td><td class="col-act no-print"></td></tr>
+              <tr class="col-headers">
+                <th rowspan="2" class="col-no">NO</th>
+                <th rowspan="2" class="col-flight">FLIGHT NO</th>
+                <th rowspan="2" class="col-route">ROUTE</th>
+                <th class="col-jam">ARRIVAL</th>
+                <th class="col-crew">TOTAL</th>
+                <th rowspan="2" class="col-driver">DRIVER</th>
+                <th rowspan="2" class="col-act no-print">Aksi</th>
+              </tr>
+              <tr class="col-headers"><th>(LOCAL TIME)</th><th>CREW RON</th></tr>
+            </thead>
+            <tbody id="tbody-pickup"></tbody>
+          </table>
+        </div>
+
+        <p class="helper-note">
+          💡 <strong>Tips Bagikan ke WA:</strong> Pilih <strong>💬 Tabel Teks WA</strong> untuk kirim tabel teks rapi langsung ke chat WhatsApp, atau pilih <strong>🖼️ Gambar Tabel WA</strong> untuk mengirim tampilan tabel berbentuk gambar PNG yang 100% utuh.
+        </p>
+      </div>
+    </main>
+  </section>
+
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    // =========================================
+    // TAMPILAN 1: LOCK SCREEN
+    // =========================================
+    const CORRECT_PIN = "1234";
+    let currentPin = "";
+
+    function updateLockClock() {
+      const now = new Date();
+      document.getElementById('live-time').textContent = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      document.getElementById('live-date').textContent = now.toLocaleDateString('id-ID', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+    }
+    setInterval(updateLockClock, 1000);
+    updateLockClock();
+
+    function renderPinDots() { document.querySelectorAll('#pin-dots .pin-dot').forEach((d,i)=>d.classList.toggle('filled', i<currentPin.length)); }
+    function pressKey(n) { if(currentPin.length>=4)return; currentPin+=n; renderPinDots(); if(currentPin.length===4) setTimeout(checkPin,150); }
+    function deletePin() { currentPin=currentPin.slice(0,-1); renderPinDots(); }
+    function clearPin() { currentPin=""; renderPinDots(); }
+    function checkPin() {
+      if (currentPin === CORRECT_PIN) {
+        switchScreen('welcome-screen');
+        const tw = document.querySelector('.welcome-typewriter');
+        tw.style.animation='none'; tw.offsetHeight; tw.style.animation=null;
+      } else {
+        const w = document.getElementById('pin-dots');
+        w.classList.add('shake'); setTimeout(()=>{ w.classList.remove('shake'); clearPin(); }, 450);
+      }
+    }
+    document.addEventListener('keydown', e => {
+      if (!document.getElementById('lock-screen').classList.contains('active')) return;
+      if (e.key>='0' && e.key<='9') pressKey(e.key);
+      if (e.key==='Backspace') deletePin();
+    });
+    function switchScreen(id) { document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+    function goToMainScreen() { switchScreen('main-screen'); }
+    function lockApp() { clearPin(); switchScreen('lock-screen'); }
+
+    // =========================================
+    // TANGGAL TABEL & WAKTU UPDATE OTOMATIS
+    // =========================================
+    let formattedTableDate = '';
+    let lastUpdatedLabel = '';
+
+    function initTableDate() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      document.getElementById('table-date-input').value = `${yyyy}-${mm}-${dd}`;
+      updateTableDateDisplay();
+      stampLastUpdated(false);
+    }
+
+    function updateTableDateDisplay() {
+      const val = document.getElementById('table-date-input').value;
+      if (!val) {
+        formattedTableDate = '-';
+      } else {
+        const [y, m, d] = val.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        formattedTableDate = dt.toLocaleDateString('id-ID', {
+          weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
+        });
+      }
+      document.getElementById('sheet-date-display').textContent = `Tanggal: ${formattedTableDate}`;
+    }
+
+    function stampLastUpdated(hasChanges = true) {
+      const now = new Date();
+      const tgl = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+      const jam = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      lastUpdatedLabel = `${tgl}, ${jam} WIB`;
+      document.getElementById('sheet-updated-display').textContent = hasChanges
+        ? `Update terakhir: ${lastUpdatedLabel}`
+        : `Siap input (${lastUpdatedLabel})`;
+    }
+
+    // =========================================
+    // DATA & HELPER UMUM
+    // =========================================
+    let dropRows = [];
+    let pickupRows = [];
+    const MIN_TEMPLATE_ROWS = 6;
+
+    function extractAirlineIdentity(flightStr) {
+      const s = String(flightStr || '').trim().toUpperCase();
+      if (!s) return '';
+      const m = s.match(/^([A-Z]{2}|8B)/);
+      return m ? m[1] : s;
+    }
+
+    function normalizeOcrTimeString(str) {
+      return String(str || '')
+        .replace(/(\d{1,2})[;,](\d{2})/g, '$1:$2')
+        .replace(/(\d{1,2})[:.]([Oo])([Oo])/g, '$1:00')
+        .replace(/(\d{1,2})[:.](\d)([Oo])/g, '$1:$20')
+        .replace(/(\d{1,2})[:.]([Oo])(\d)/g, '$1:0$3');
+    }
+
+    function parseTimeToMinutes(timeStr) {
+      const norm = normalizeOcrTimeString(timeStr).trim();
+      let match = norm.match(/\b([01]?\d|2[0-3])[:.]([0-5]\d)(?:\s*(AM|PM))?\b/i);
+      if (!match) {
+        const m4 = norm.match(/\b([01]\d|2[0-3])([0-5]\d)\b/);
+        if (m4 && !(parseInt(m4[0], 10) >= 2020 && parseInt(m4[0], 10) <= 2035)) match = m4;
+      }
+      if (!match) {
+        const m3 = norm.match(/^(\d)([0-5]\d)$/);
+        if (m3) match = m3;
+      }
+      if (!match) return { jam: '', timeMinutes: 9999 };
+      let h = parseInt(match[1], 10);
+      const m = parseInt(match[2], 10);
+      const ampm = match[3] ? match[3].toUpperCase() : null;
+      if (ampm === 'PM' && h < 12) h += 12;
+      if (ampm === 'AM' && h === 12) h = 0;
+      return { jam: `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`, timeMinutes: h * 60 + m };
+    }
+
+    function extractCrewNumber(crewStr) {
+      const str = String(crewStr || '').trim();
+      if (!str) return 0;
+      if (/(CKPT|COCKPIT|CPT|CABIN|CAB|CBN|FA|\/)/i.test(str)) {
+        const nums = str.match(/\d+/g);
+        return nums ? nums.reduce((sum, n) => sum + parseInt(n, 10), 0) : 0;
+      }
+      const m = str.match(/\d+/);
+      return m ? parseInt(m[0], 10) : 0;
+    }
+
+    // =========================================
+    // BAGIAN 1: INPUT MANUAL DROP
+    // =========================================
+    function pickDropAirline(code, btnEl) {
+      document.getElementById('drop-flight').value = code;
+      btnEl.parentElement.querySelectorAll('.airline-pill').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('drop-jam').focus();
+    }
+
+    function addDropManual() {
+      const flightRaw = document.getElementById('drop-flight').value.trim().toUpperCase();
+      const jamRaw = document.getElementById('drop-jam').value.trim();
+      const crewRaw = document.getElementById('drop-crew').value.trim().toUpperCase();
+      const driverRaw = document.getElementById('drop-driver').value.trim();
+
+      if (!flightRaw) return alert('Isi identitas maskapai terlebih dahulu (contoh: IP, GA).');
+      const parsedJam = parseTimeToMinutes(jamRaw);
+      if (!parsedJam.jam) return alert('Isi jam dengan format yang benar (contoh: 04:40 atau 4.40 atau 11.50).');
+      if (!crewRaw) return alert('Isi jumlah crew / pax (contoh: 6).');
+
+      const formattedCrew = /^\d+$/.test(crewRaw) ? `${crewRaw.padStart(2,'0')} CREW` : crewRaw;
+
+      dropRows.push({
+        id: Date.now() + Math.random(),
+        flight: extractAirlineIdentity(flightRaw),
+        jam: parsedJam.jam,
+        timeMinutes: parsedJam.timeMinutes,
+        crewRon: formattedCrew,
+        driver: driverRaw
+      });
+
+      document.getElementById('drop-jam').value = '';
+      document.getElementById('drop-crew').value = '';
+      document.getElementById('drop-driver').value = '';
+      document.getElementById('drop-jam').focus();
+      stampLastUpdated(true);
+      sortAllAndRender();
+    }
+
+    document.getElementById('drop-crew').addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); document.getElementById('drop-driver').focus(); }
+    });
+    document.getElementById('drop-driver').addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); addDropManual(); }
+    });
+
+    // =========================================
+    // BAGIAN 2: UPLOAD OTOMATIS + INPUT MANUAL PICK UP
+    // =========================================
+    function pickPickupAirline(prefix, btnEl) {
+      const fltEl = document.getElementById('pickup-flight');
+      fltEl.value = prefix;
+      btnEl.parentElement.querySelectorAll('.airline-pill').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      fltEl.focus();
+    }
+
+    function addPickupManual() {
+      const flight = document.getElementById('pickup-flight').value.trim().toUpperCase();
+      const route = document.getElementById('pickup-route').value.trim().toUpperCase();
+      const jamRaw = document.getElementById('pickup-jam').value.trim();
+      const crewRaw = document.getElementById('pickup-crew').value.trim().toUpperCase();
+      const driver = document.getElementById('pickup-driver').value.trim();
+
+      if (!flight) return alert('Isi Flight No PICK UP (contoh: GA-322, GA XCU, IU721, IP204).');
+      const parsedJam = parseTimeToMinutes(jamRaw);
+      if (!parsedJam.jam) return alert('Isi Jam Arrival dengan format yang benar (contoh: 10:25 atau 10.25).');
+
+      const formattedCrew = /^\d+$/.test(crewRaw) ? `${crewRaw.padStart(2,'0')} CREW` : crewRaw;
+
+      pickupRows.push({
+        id: Date.now() + Math.random(),
+        flight,
+        route: fixSubAirportTypo(route),
+        jam: parsedJam.jam,
+        timeMinutes: parsedJam.timeMinutes,
+        crewRon: formattedCrew,
+        driver
+      });
+
+      document.getElementById('pickup-flight').value = '';
+      document.getElementById('pickup-route').value = '';
+      document.getElementById('pickup-jam').value = '';
+      document.getElementById('pickup-crew').value = '';
+      document.getElementById('pickup-driver').value = '';
+      document.getElementById('pickup-flight').focus();
+      stampLastUpdated(true);
+      sortAllAndRender();
+    }
+
+    document.getElementById('pickup-crew').addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); document.getElementById('pickup-driver').focus(); }
+    });
+    document.getElementById('pickup-driver').addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); addPickupManual(); }
+    });
+
+    const pickupZone = document.getElementById('dropzone-pickup');
+    const pickupInput = document.getElementById('file-input-pickup');
+
+    pickupZone.addEventListener('dragover', e => { e.preventDefault(); pickupZone.classList.add('dragover'); });
+    pickupZone.addEventListener('dragleave', () => pickupZone.classList.remove('dragover'));
+    pickupZone.addEventListener('drop', e => {
+      e.preventDefault();
+      pickupZone.classList.remove('dragover');
+      handlePickupFiles(e.dataTransfer.files);
+    });
+    pickupInput.addEventListener('change', e => {
+      handlePickupFiles(e.target.files);
+      pickupInput.value = '';
+    });
+
+    async function handlePickupFiles(files) {
+      const allowedExt = ['jpg', 'jpeg', 'png', 'pdf'];
+      const listEl = document.getElementById('file-list-pickup');
+
+      for (const file of files) {
+        const ext = file.name.split('.').pop().toLowerCase();
+        if (!allowedExt.includes(ext)) {
+          alert(`Format file "${file.name}" tidak didukung! Gunakan JPG, PNG, atau PDF.`);
+          continue;
+        }
+
+        const itemEl = document.createElement('div');
+        itemEl.className = 'file-item';
+        itemEl.innerHTML = `<span class="file-name" title="${file.name}">📄 ${file.name}</span><span class="file-status status-processing">Memproses...</span>`;
+        listEl.prepend(itemEl);
+
+        try {
+          const beforeCount = pickupRows.length;
+          let fullDebugLog = '';
+
+          if (ext === 'pdf') {
+            fullDebugLog = await extractTextFromPDF(file);
+            parsePickupText(fullDebugLog);
+          } else {
+            const img = await loadImageFromFile(file);
+            const cleanCanvas = preprocessImageToCanvas(img, true);
+
+            const text1 = await runEnhancedOCR(cleanCanvas, `Membaca tabel: ${file.name}`, '6');
+            fullDebugLog += `\n[PSM 6]\n` + text1;
+            let added = parsePickupText(text1);
+
+            if (added === 0) {
+              showProgress(`Mode kotak tabel: ${file.name}`, 15);
+              const text2 = await runEnhancedOCR(cleanCanvas, `Scan ulang detail: ${file.name}`, '11');
+              fullDebugLog += `\n[PSM 11]\n` + text2;
+              parsePickupText(text2);
+            }
+          }
+
+          const rawBox = document.getElementById('raw-ocr-box');
+          rawBox.value += (rawBox.value ? '\n\n' : '') + `--- ${file.name} ---` + fullDebugLog;
+
+          const totalAdded = pickupRows.length - beforeCount;
+          const badge = itemEl.querySelector('.file-status');
+          if (totalAdded > 0) {
+            badge.className = 'file-status status-done';
+            badge.textContent = `+${totalAdded} baris`;
+            stampLastUpdated(true);
+          } else {
+            badge.className = 'file-status status-warn';
+            badge.textContent = '0 baris';
+            document.getElementById('pickup-manual-details').open = true;
+          }
+        } catch (err) {
+          console.error(err);
+          const badge = itemEl.querySelector('.file-status');
+          badge.className = 'file-status status-error';
+          badge.textContent = 'Gagal';
+        }
+      }
+      hideProgress();
+    }
+
+    function showProgress(label, pct) {
+      document.getElementById('progress-wrap-pickup').style.display = 'block';
+      document.getElementById('progress-text-pickup').textContent = label;
+      document.getElementById('progress-percent-pickup').textContent = `${Math.round(pct)}%`;
+      document.getElementById('progress-bar-fill-pickup').style.width = `${pct}%`;
+    }
+
+    function hideProgress() {
+      setTimeout(() => { document.getElementById('progress-wrap-pickup').style.display = 'none'; }, 500);
+    }
+
+    function removeTableGridLines(d, w, h) {
+      const toWhite = new Uint8Array(w * h);
+      const darkThresh = 95;
+      const minHRun = Math.max(110, Math.round(w * 0.09));
+      const minVRun = Math.max(72, Math.round(w * 0.04));
+
+      for (let y = 0; y < h; y++) {
+        let runStart = -1;
+        for (let x = 0; x < w; x++) {
+          if (d[(y * w + x) * 4] < darkThresh) { if (runStart === -1) runStart = x; }
+          else { if (runStart !== -1 && (x - runStart) >= minHRun) for (let rx = runStart; rx < x; rx++) toWhite[y * w + rx] = 1; runStart = -1; }
+        }
+        if (runStart !== -1 && (w - runStart) >= minHRun) for (let rx = runStart; rx < w; rx++) toWhite[y * w + rx] = 1;
+      }
+
+      for (let x = 0; x < w; x++) {
+        let runStart = -1;
+        for (let y = 0; y < h; y++) {
+          if (d[(y * w + x) * 4] < darkThresh) { if (runStart === -1) runStart = y; }
+          else { if (runStart !== -1 && (y - runStart) >= minVRun) for (let ry = runStart; ry < y; ry++) toWhite[ry * w + x] = 1; runStart = -1; }
+        }
+        if (runStart !== -1 && (h - runStart) >= minVRun) for (let ry = runStart; ry < h; ry++) toWhite[ry * w + x] = 1;
+      }
+
+      for (let y = 1; y < h - 1; y++) {
+        for (let x = 1; x < w - 1; x++) {
+          if (toWhite[y * w + x]) { const idx = (y * w + x) * 4; d[idx] = d[idx+1] = d[idx+2] = 255; }
+        }
+      }
+    }
+
+    function preprocessImageToCanvas(imgOrCanvas, stripGridLines = true) {
+      const srcW = imgOrCanvas.width, srcH = imgOrCanvas.height;
+      const scale = srcW < 1800 ? Math.min(3.5, Math.max(1.8, 2000 / srcW)) : 1;
+      const pad = 28;
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(srcW * scale) + pad * 2;
+      canvas.height = Math.round(srcH * scale) + pad * 2;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(imgOrCanvas, pad, pad, Math.round(srcW * scale), Math.round(srcH * scale));
+
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const d = imgData.data;
+
+      const hist = new Uint32Array(256);
+      let totalSamples = 0, sumBright = 0;
+      for (let i = 0; i < d.length; i += 16) {
+        const g = Math.round(0.299 * d[i] + 0.587 * d[i+1] + 0.114 * d[i+2]);
+        hist[g]++; sumBright += g; totalSamples++;
+      }
+
+      const isDarkBg = (sumBright / totalSamples) < 110;
+      let pLow = 0, pHigh = 255, acc = 0;
+      for (let v = 0; v < 256; v++) {
+        acc += hist[v];
+        if (acc <= totalSamples * 0.04) pLow = v;
+        if (acc <= totalSamples * 0.80) pHigh = v;
+      }
+      const range = Math.max(40, pHigh - pLow);
+
+      for (let i = 0; i < d.length; i += 4) {
+        let gray = 0.299 * d[i] + 0.587 * d[i+1] + 0.114 * d[i+2];
+        if (isDarkBg) gray = 255 - gray;
+        let stretched = ((gray - pLow) / range) * 255;
+        stretched = stretched < 0 ? 0 : (stretched > 255 ? 255 : stretched);
+        d[i] = d[i+1] = d[i+2] = stretched;
+      }
+      if (stripGridLines) removeTableGridLines(d, canvas.width, canvas.height);
+      ctx.putImageData(imgData, 0, 0);
+      return canvas;
+    }
+
+    function loadImageFromFile(file) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.onerror = (err) => { URL.revokeObjectURL(url); reject(err); };
+        img.src = url;
+      });
+    }
+
+    function extractWordsFromTesseractData(data) {
+      const collected = [];
+      if (data && Array.isArray(data.blocks)) {
+        for (const b of data.blocks) {
+          for (const p of (b.paragraphs || [])) {
+            for (const l of (p.lines || [])) {
+              for (const w of (l.words || [])) {
+                if (w && w.text && w.bbox) collected.push(w);
+              }
+            }
+          }
+        }
+      }
+      if (collected.length === 0 && data && Array.isArray(data.words)) return data.words;
+      return collected;
+    }
+
+    function reconstructRowsFromTesseractData(data) {
+      const rawWords = extractWordsFromTesseractData(data);
+      if (rawWords.length === 0) return data ? (data.text || '') : '';
+
+      const words = rawWords
+        .filter(w => w.text && w.text.trim() && !/^[\|\¦\_\=\-\—\[\]\(\)]+$/.test(w.text.trim()))
+        .map(w => ({
+          text: w.text.trim(),
+          x0: w.bbox.x0,
+          yCenter: (w.bbox.y0 + w.bbox.y1) / 2,
+          height: Math.max(8, w.bbox.y1 - w.bbox.y0)
+        }));
+
+      if (words.length === 0) return data.text || '';
+
+      const heights = words.map(w => w.height).sort((a, b) => a - b);
+      const medH = heights[Math.floor(heights.length / 2)] || 20;
+      const yTolerance = medH * 0.72;
+
+      words.sort((a, b) => a.yCenter - b.yCenter);
+
+      const rows = [];
+      for (const w of words) {
+        const lastRow = rows[rows.length - 1];
+        if (lastRow && Math.abs(w.yCenter - lastRow.avgY) <= yTolerance) {
+          lastRow.items.push(w);
+          lastRow.avgY = lastRow.items.reduce((s, it) => s + it.yCenter, 0) / lastRow.items.length;
+        } else {
+          rows.push({ avgY: w.yCenter, items: [w] });
+        }
+      }
+      return rows.map(r => r.items.sort((a, b) => a.x0 - b.x0).map(it => it.text).join(' ')).join('\n');
+    }
+
+    async function runEnhancedOCR(canvas, label, psmMode = '6') {
+      try {
+        const worker = await Tesseract.createWorker('ind+eng', 1, {
+          logger: m => { if (m.status === 'recognizing text') showProgress(label, m.progress * 100); }
+        });
+        await worker.setParameters({ tessedit_pageseg_mode: psmMode });
+        const res = await worker.recognize(canvas, {}, { text: true, blocks: true });
+        await worker.terminate();
+        return reconstructRowsFromTesseractData(res.data);
+      } catch (e) {
+        const res = await Tesseract.recognize(canvas, 'ind+eng', {
+          logger: m => { if (m.status === 'recognizing text') showProgress(label, m.progress * 100); }
+        });
+        return reconstructRowsFromTesseractData(res.data);
+      }
+    }
+
+    async function extractTextFromPDF(file) {
+      showProgress(`Membaca PDF: ${file.name}`, 20);
+      const buf = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+      let fullText = '';
+
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        let linesMap = {};
+        for (const item of content.items) {
+          const y = Math.round(item.transform[5] / 4) * 4;
+          if (!linesMap[y]) linesMap[y] = [];
+          linesMap[y].push({ x: item.transform[4], str: item.str });
+        }
+        const sortedY = Object.keys(linesMap).sort((a, b) => b - a);
+        for (const y of sortedY) fullText += linesMap[y].sort((a, b) => a.x - b.x).map(o => o.str).join(' ') + '\n';
+        showProgress(`PDF halaman ${i}/${pdf.numPages}`, (i / pdf.numPages) * 100);
+      }
+
+      if (fullText.trim().length < 5) {
+        let ocrAll = '';
+        for (let i = 1; i <= pdf.numPages; i++) {
+          showProgress(`OCR PDF halaman ${i}/${pdf.numPages}`, 30);
+          const page = await pdf.getPage(i);
+          const viewport = page.getViewport({ scale: 2.5 });
+          const canvas = document.createElement('canvas');
+          canvas.width = viewport.width; canvas.height = viewport.height;
+          await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+          const cleanCanvas = preprocessImageToCanvas(canvas, true);
+          let pageTxt = await runEnhancedOCR(cleanCanvas, `OCR PDF: ${file.name} (hal ${i})`, '6');
+          if (!/\d{1,2}[:.]\d{2}/.test(pageTxt)) {
+            pageTxt += '\n' + await runEnhancedOCR(cleanCanvas, `OCR PDF detail: ${file.name} (hal ${i})`, '11');
+          }
+          ocrAll += pageTxt + '\n';
+        }
+        return ocrAll;
+      }
+      return fullText;
+    }
+
+    // =========================================
+    // PARSER OTOMATIS PICK UP (GARUDA + XCU, LION/BATIK, SUPER JET & PELITA AIR)
+    // =========================================
+    function isPelitaAirFormat(rawText) {
+      const hasIP = /\b(?:IP|1P|lP)[-\s]?\d{2,4}\b/i.test(rawText);
+      const hasMarkers =
+        /\b(?:ON\s*Schedules|Crew\s*Route|Toggle\s*Crew|Pick\s*Up|Drop\s*Off|Rank\s+Name\s+ID)\b/i.test(rawText) ||
+        (/\bIN\b/i.test(rawText) && /\bOUT\b/i.test(rawText)) ||
+        (/\b(?:CPT|CAPT|CP)\b/.test(rawText) && /\b(?:CIC|CC)\b/.test(rawText));
+      return hasIP && hasMarkers;
+    }
+
+    function normalizePelitaCode(raw) {
+      return raw.toUpperCase().replace(/^[1L]P/, 'IP').replace(/[-\s]+/g, '');
+    }
+
+    function fixSubAirportTypo(routeStr) {
+      if (!routeStr) return '';
+      return routeStr.replace(/-[S5][UO0][B8E3FP]$/i, '-SUB');
+    }
+
+    function parsePelitaPickupText(rawText) {
+      const lines = rawText.split(/\r?\n/).map(l => normalizeOcrTimeString(l.trim())).filter(Boolean);
+      const cards = [];
+      let currentCard = null;
+
+      function ensureCard() {
+        if (!currentCard) {
+          currentCard = { inFlight: '', inJam: '', fromCode: '', route: '', crewCount: 0 };
+          cards.push(currentCard);
+        }
+        return currentCard;
+      }
+
+      for (const line of lines) {
+        if (/^Crew\s*Route\b/i.test(line) && currentCard && (currentCard.inFlight || currentCard.crewCount > 0)) {
+          currentCard = null; continue;
+        }
+
+        const fromMatch = line.match(/\bFrom\s*[:\-]?\s*([A-Z]{3})\b/i);
+        if (fromMatch) ensureCard().fromCode = fromMatch[1].toUpperCase();
+
+        const outIdx = line.search(/\b(?:OUT|Drop\s*Off)\b/i);
+        const beforeOut = outIdx > -1 ? line.slice(0, outIdx) : line;
+
+        const inExplicit = beforeOut.match(/\b(?:IN|1N|LN|Pick\s*Up)\b\s*[:\-]?\s*((?:IP|1P|lP)[-\s]?\d{2,4})\b(?:\s+(\d{1,2}[:.]\d{2}))?/i);
+        const inLoose = (!inExplicit && !/\b(?:IP|1P|lP)[-\s]?\d{2,4}\s*[:\-]\s*[A-Z]{3}/i.test(beforeOut))
+          ? beforeOut.match(/\b((?:IP|1P|lP)[-\s]?\d{2,4})\b\s+(\d{1,2}[:.]\d{2})/i)
+          : null;
+        const inMatch = inExplicit || inLoose;
+
+        if (inMatch) {
+          const flt = normalizePelitaCode(inMatch[1]);
+          if (currentCard && currentCard.inFlight && currentCard.inFlight !== flt && currentCard.crewCount > 0) {
+            currentCard = null;
+          }
+          const card = ensureCard();
+          card.inFlight = flt;
+          if (inMatch[2]) card.inJam = parseTimeToMinutes(inMatch[2]).jam;
+          continue;
+        }
+
+        if (currentCard && currentCard.inFlight && !currentCard.inJam && /^\d{1,2}[:.]\d{2}\b/.test(beforeOut)) {
+          currentCard.inJam = parseTimeToMinutes(beforeOut).jam;
+          continue;
+        }
+
+        const routeHeaderMatch = line.match(/\b((?:IP|1P|lP)[-\s]?\d{2,4})\s*[:\-]\s*([A-Z]{3})\s*[-–\/]\s*([A-Z0-9]{3})\b/i);
+        if (routeHeaderMatch) {
+          const hdrFlight = normalizePelitaCode(routeHeaderMatch[1]);
+          if (currentCard && currentCard.inFlight && currentCard.inFlight !== hdrFlight && currentCard.crewCount > 0) currentCard = null;
+          const card = ensureCard();
+          if (!card.inFlight) card.inFlight = hdrFlight;
+          card.route = fixSubAirportTypo(`${routeHeaderMatch[2].toUpperCase()}-${routeHeaderMatch[3].toUpperCase()}`);
+          continue;
+        }
+
+        if (currentCard) {
+          const cleanCrewLine = line.replace(/^[^A-Za-z0-9]+/, '').trim();
+          const hasRankPrefix = /^(?:CPT|CAPT|CP|OPT|FO|F0|FD|EO|SO|CIC|C1C|ClC|GIC|CC|OC|GC|GG|FA|CA)\b/i.test(cleanCrewLine);
+          const hasEmployeeIdAndName = /\b\d{6,9}\b/.test(cleanCrewLine) && /[A-Za-z]{4,}/.test(cleanCrewLine) && !/\b(?:Crew\s*Route|ON\s*Schedules|IP\d+)\b/i.test(cleanCrewLine);
+
+          if (hasRankPrefix || hasEmployeeIdAndName) {
+            currentCard.crewCount += 1;
+          }
+        }
+      }
+
+      let added = 0;
+      for (const c of cards) {
+        if (!c.inFlight) continue;
+        const route = c.route || (c.fromCode ? `${c.fromCode}-SUB` : '');
+        const parsedJam = parseTimeToMinutes(c.inJam);
+        const crewRon = c.crewCount > 0 ? `${String(c.crewCount).padStart(2, '0')} CREW` : '';
+        pickupRows.push({
+          id: Date.now() + Math.random(),
+          flight: c.inFlight,
+          route: fixSubAirportTypo(route),
+          jam: parsedJam.jam,
+          timeMinutes: parsedJam.timeMinutes,
+          crewRon,
+          driver: ''
+        });
+        added++;
+      }
+      if (added > 0) sortAllAndRender();
+      return added;
+    }
+
+    function extractFlightNo(workStr) {
+      const nonAirlineCodes = ['NO', 'AM', 'PM', 'KE', 'DI', 'DR', 'PA', 'TO', 'OR', 'LT', 'RM'];
+      const matches = [...workStr.matchAll(/\b([A-Za-z0-9]{2})([-\s]?)(\d{2,4}[Il]?)\b/g)];
+      for (const fm of matches) {
+        let prefix = fm[1].toUpperCase();
+        if (prefix === '1U' || prefix === 'LU') prefix = 'IU';
+        else if (prefix === '1D') prefix = 'ID';
+        else if (prefix === '1W') prefix = 'IW';
+        else if (prefix === '1P' || prefix === 'LP') prefix = 'IP';
+        else if (prefix === 'J7' || prefix === 'JI') prefix = 'JT';
+
+        if (!/^[A-Z]{2}$/.test(prefix) && prefix !== '8B') continue;
+        if (nonAirlineCodes.includes(prefix)) continue;
+
+        const digits = fm[3].replace(/[Il]/g, '1');
+        const sep = fm[2] === '-' ? '-' : '';
+        return { flight: `${prefix}${sep}${digits}`, raw: fm[0] };
+      }
+      return { flight: '', raw: '' };
+    }
+
+    function extractCrewRonField(workStr) {
+      const normalized = workStr.replace(/\bCKP[T71I]\b/gi, 'CKPT').replace(/\bCAB[1I]N\b/gi, 'CABIN');
+
+      const rmkTwoPart = normalized.match(/\b(\d+\s*(?:CKPT|COCKPIT|CPT|CAPT)\s*[\/,&+\-]?\s*\d+\s*(?:CABIN|CAB|CBN|FA|CA))\b/i);
+      if (rmkTwoPart) return { crewRon: rmkTwoPart[1].toUpperCase().replace(/\s*\/\s*/, '/ '), raw: rmkTwoPart[0] };
+
+      const rmkSinglePart = normalized.match(/\b(\d+\s*(?:CKPT|COCKPIT|CPT|CABIN|CAB|CBN))\b/i);
+      if (rmkSinglePart) return { crewRon: rmkSinglePart[1].toUpperCase(), raw: rmkSinglePart[0] };
+
+      const crewMatch = normalized.match(/\b(\d{1,3})\s*(?:CREW|RON|PAX|ORG|ORANG|PERSONIL|GUEST|TAMU|PX)\b/i);
+      if (crewMatch) return { crewRon: `${crewMatch[1].padStart(2,'0')} CREW`, raw: crewMatch[0] };
+
+      return { crewRon: '', raw: '' };
+    }
+
+    function parsePickupText(rawText) {
+      if (isPelitaAirFormat(rawText)) {
+        const pelitaCount = parsePelitaPickupText(rawText);
+        if (pelitaCount > 0) return pelitaCount;
+      }
+
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      let addedCount = 0;
+
+      for (const rawLine of lines) {
+        let cleanLine = rawLine.replace(/[\|\[\]\_]/g, ' ').replace(/\t+/g, ' ').replace(/\s+/g, ' ').trim();
+        cleanLine = normalizeOcrTimeString(cleanLine);
+        if (cleanLine.length < 3) continue;
+
+        const hasClockTime = /\b([01]?\d|2[0-3])[:.]([0-5]\d)\b/.test(cleanLine);
+        if (!hasClockTime && /\b(list\s*crew|harris\s*hotel|flt\s*nbr|route\s*from|flight\s*no|nomber\s*flight|local\s*time|leaving\s*time|single|twin|transport\s*today)\b/i.test(cleanLine)) continue;
+        if (/^(tanggal|tgl|date)\b/i.test(cleanLine) || /\b(jan|feb|mar|apr|may|mei|jun|jul|aug|agu|sep|oct|okt|nov|dec|des)\s+20\d{2}\b/i.test(cleanLine)) continue;
+        if (/^(drop(\s*off)?|pick\s*up|pickup|departure|arrival|standart|active|from|room|rmk|sta|std|no)$/i.test(cleanLine)) continue;
+        if (/^total\b/i.test(cleanLine) && !hasClockTime) continue;
+
+        let work = cleanLine.replace(/^\s*\d{1,2}[\.\)]?\s+(?=[A-Za-z0-9])/, '').trim();
+
+        // Cek apakah baris mengandung kata Garuda XCU (Extra Crew)
+        const xcuMatch = work.match(/\b(?:XCU|XCV)\b/i);
+        const hasXcu = Boolean(xcuMatch);
+        if (xcuMatch) {
+          work = work.replace(/\b(?:XCU|XCV)\b/gi, ' ');
+        }
+
+        const fltInfo = extractFlightNo(work);
+        let flight = fltInfo.flight;
+        if (fltInfo.raw) work = work.replace(fltInfo.raw, ' ');
+
+        // Jika ada XCU (Extra Crew Garuda):
+        // - Jika sudah ada flight (misal GA-973), tandai menjadi "GA-973 XCU"
+        // - Jika tidak ada nomor flight berangka (misal hanya tertulis "XCU" atau "GA XCU"), masukkan sebagai "GA XCU" / "XCU"
+        if (hasXcu) {
+          if (flight) {
+            flight = `${flight} XCU`;
+          } else {
+            const hasGaPrefix = /\bGA\b/i.test(work);
+            if (hasGaPrefix) work = work.replace(/\bGA\b/i, ' ');
+            flight = hasGaPrefix ? 'GA XCU' : 'XCU';
+          }
+        }
+
+        if (!flight) continue;
+
+        const crewInfo = extractCrewRonField(work);
+        const crewRon = crewInfo.crewRon;
+        if (crewInfo.raw) work = work.replace(crewInfo.raw, ' ');
+
+        let jam = '', timeMinutes = 9999;
+        let timeMatch = work.match(/\b([01]?\d|2[0-3])[:.]([0-5]\d)(?:\s*(AM|PM))?(?:\s*WIB|\s*LT)?\b/i);
+        if (!timeMatch) {
+          const m4 = work.match(/\b([01]\d|2[0-3])([0-5]\d)\b/);
+          if (m4 && !(parseInt(m4[0], 10) >= 2020 && parseInt(m4[0], 10) <= 2035)) timeMatch = m4;
+        }
+        if (timeMatch) {
+          const parsed = parseTimeToMinutes(timeMatch[0]);
+          jam = parsed.jam; timeMinutes = parsed.timeMinutes;
+          work = work.replace(timeMatch[0], ' ');
+        }
+
+        let route = '';
+        const routePairMatch = work.match(/\b([A-Za-z]{3})\s*[-–\/]\s*([A-Za-z0-9]{3})\b/);
+        if (routePairMatch) {
+          route = fixSubAirportTypo(`${routePairMatch[1].toUpperCase()}-${routePairMatch[2].toUpperCase()}`);
+        } else {
+          const nonAirportWords = ['FLT','NBR','STA','STD','RMK','WIN','NOO','PAX','ORG','RON','CRE','CRO','KEC','FAX','WON','AAN','MET','DEN','JAN','FEB','MAR','APR','MEI','MAY','JUN','JUL','AUG','AGU','SEP','OCT','OKT','NOV','DES','DEC','TGL','JAM','XCU','XCV','CPT','CAB','CBN','WIB','AIR','JET','LION'];
+          for (const sc of work.matchAll(/\b([A-Za-z]{3})\b/g)) {
+            const code = sc[1].toUpperCase();
+            if (!nonAirportWords.includes(code)) { route = code; break; }
+          }
+        }
+
+        pickupRows.push({
+          id: Date.now() + Math.random(),
+          flight,
+          route,
+          jam,
+          timeMinutes,
+          crewRon,
+          driver: ''
+        });
+        addedCount++;
+      }
+
+      if (addedCount > 0) sortAllAndRender();
+      return addedCount;
+    }
+
+    function processRawPickupBox() {
+      const txt = document.getElementById('raw-ocr-box').value.trim();
+      if (!txt) return alert('Kotak teks masih kosong.');
+      const added = parsePickupText(txt);
+      if (added === 0) alert('Belum ada baris jadwal PICK UP yang cocok dari teks tersebut.');
+      else stampLastUpdated(true);
+    }
+
+    // =========================================
+    // RENDER TABEL & RINGKASAN PATOKAN JAM
+    // =========================================
+    function sortAllAndRender() {
+      [dropRows, pickupRows].forEach(arr => {
+        arr.forEach(r => {
+          const parsed = parseTimeToMinutes(r.jam || '');
+          r.timeMinutes = parsed.timeMinutes;
+          if (parsed.jam) r.jam = parsed.jam;
+        });
+        arr.sort((a, b) => a.timeMinutes - b.timeMinutes);
+      });
+      renderTables();
+    }
+
+    function escapeHtml(val) {
+      return String(val || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function makeEditableCell(type, id, field, value, extraClass = '') {
+      return `<div class="cell-edit ${extraClass}" contenteditable="true"
+        onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}"
+        onblur="updateCell('${type}', ${id}, '${field}', this.innerText)">${escapeHtml(value)}</div>`;
+    }
+
+    function renderJamSummary(rows, chipsElId, totalElId) {
+      const container = document.getElementById(chipsElId);
+      const totalEl = document.getElementById(totalElId);
+      let grandTotal = 0;
+
+      if (rows.length === 0) {
+        container.innerHTML = `<div class="jam-empty-note">Belum ada jadwal.</div>`;
+        totalEl.textContent = '0 Pax';
+        return;
+      }
+
+      const groups = new Map();
+      rows.forEach(r => {
+        const key = r.jam || 'Tanpa Jam';
+        const pax = extractCrewNumber(r.crewRon);
+        grandTotal += pax;
+        if (!groups.has(key)) groups.set(key, { jam: key, pax: 0, flights: [] });
+        const g = groups.get(key);
+        g.pax += pax;
+        if (r.flight) g.flights.push(r.flight);
+      });
+
+      totalEl.textContent = `${grandTotal} Pax`;
+      container.innerHTML = [...groups.values()].map(g => `
+        <div class="jam-row-chip">
+          <span class="jam-chip-time">${escapeHtml(g.jam)}</span>
+          <span class="jam-chip-flight">${escapeHtml(g.flights.join(', '))}</span>
+          <span class="jam-chip-pax">${g.pax} Pax</span>
+        </div>
+      `).join('');
+    }
+
+    function renderDropTable() {
+      const tbody = document.getElementById('tbody-drop');
+      const totalRender = Math.max(dropRows.length, MIN_TEMPLATE_ROWS);
+      let html = '', totalCrewCount = 0;
+
+      for (let i = 0; i < totalRender; i++) {
+        if (i < dropRows.length) {
+          const r = dropRows[i];
+          totalCrewCount += extractCrewNumber(r.crewRon);
+          html += `
+            <tr>
+              <td>${i + 1}</td>
+              <td>${makeEditableCell('DROP', r.id, 'flight', r.flight)}</td>
+              <td>${makeEditableCell('DROP', r.id, 'jam', r.jam, 'jam-highlight')}</td>
+              <td>${makeEditableCell('DROP', r.id, 'crewRon', r.crewRon)}</td>
+              <td>${makeEditableCell('DROP', r.id, 'driver', r.driver)}</td>
+              <td class="col-act no-print">
+                <div class="row-actions">
+                  <button class="btn-row-act" title="Pindah ke PICK UP" onclick="moveRow('DROP', ${r.id})">⇄</button>
+                  <button class="btn-row-act btn-row-del" title="Hapus" onclick="deleteRow('DROP', ${r.id})">✕</button>
+                </div>
+              </td>
+            </tr>`;
+        } else {
+          html += `<tr><td></td><td></td><td></td><td></td><td></td><td class="col-act no-print"></td></tr>`;
+        }
+      }
+      html += `
+        <tr class="total-row">
+          <td colspan="3">TOTAL</td>
+          <td>${dropRows.length > 0 ? totalCrewCount + ' CREW' : ''}</td>
+          <td></td>
+          <td class="col-act no-print"></td>
+        </tr>`;
+      tbody.innerHTML = html;
+    }
+
+    function renderPickupTable() {
+      const tbody = document.getElementById('tbody-pickup');
+      const totalRender = Math.max(pickupRows.length, MIN_TEMPLATE_ROWS);
+      let html = '', totalCrewCount = 0;
+
+      for (let i = 0; i < totalRender; i++) {
+        if (i < pickupRows.length) {
+          const r = pickupRows[i];
+          totalCrewCount += extractCrewNumber(r.crewRon);
+          html += `
+            <tr>
+              <td>${i + 1}</td>
+              <td>${makeEditableCell('PICK UP', r.id, 'flight', r.flight)}</td>
+              <td>${makeEditableCell('PICK UP', r.id, 'route', r.route)}</td>
+              <td>${makeEditableCell('PICK UP', r.id, 'jam', r.jam, 'jam-highlight')}</td>
+              <td>${makeEditableCell('PICK UP', r.id, 'crewRon', r.crewRon)}</td>
+              <td>${makeEditableCell('PICK UP', r.id, 'driver', r.driver)}</td>
+              <td class="col-act no-print">
+                <div class="row-actions">
+                  <button class="btn-row-act" title="Pindah ke DROP" onclick="moveRow('PICK UP', ${r.id})">⇄</button>
+                  <button class="btn-row-act btn-row-del" title="Hapus" onclick="deleteRow('PICK UP', ${r.id})">✕</button>
+                </div>
+              </td>
+            </tr>`;
+        } else {
+          html += `<tr><td></td><td></td><td></td><td></td><td></td><td></td><td class="col-act no-print"></td></tr>`;
+        }
+      }
+      html += `
+        <tr class="total-row">
+          <td colspan="4">TOTAL</td>
+          <td>${pickupRows.length > 0 ? totalCrewCount + ' CREW' : ''}</td>
+          <td></td>
+          <td class="col-act no-print"></td>
+        </tr>`;
+      tbody.innerHTML = html;
+    }
+
+    function renderTables() {
+      renderDropTable();
+      renderPickupTable();
+      renderJamSummary(dropRows, 'jam-chips-drop', 'summary-total-drop');
+      renderJamSummary(pickupRows, 'jam-chips-pickup', 'summary-total-pickup');
+      document.getElementById('count-drop').textContent = dropRows.length;
+      document.getElementById('count-pickup').textContent = pickupRows.length;
+    }
+
+    function updateCell(type, id, field, value) {
+      const list = type === 'DROP' ? dropRows : pickupRows;
+      const row = list.find(r => r.id === id);
+      if (!row) return;
+      const cleanVal = value.replace(/\s+/g, ' ').trim();
+      if (row[field] === cleanVal) return;
+      row[field] = cleanVal;
+      stampLastUpdated(true);
+      if (field === 'jam') sortAllAndRender();
+      else renderTables();
+    }
+
+    function moveRow(fromType, id) {
+      if (fromType === 'DROP') {
+        const idx = dropRows.findIndex(r => r.id === id);
+        if (idx > -1) { const item = dropRows.splice(idx, 1)[0]; pickupRows.push({ ...item, route: item.route || '' }); }
+      } else {
+        const idx = pickupRows.findIndex(r => r.id === id);
+        if (idx > -1) { const item = pickupRows.splice(idx, 1)[0]; dropRows.push({ ...item, flight: extractAirlineIdentity(item.flight) }); }
+      }
+      stampLastUpdated(true);
+      sortAllAndRender();
+    }
+
+    function deleteRow(type, id) {
+      if (type === 'DROP') dropRows = dropRows.filter(r => r.id !== id);
+      else pickupRows = pickupRows.filter(r => r.id !== id);
+      stampLastUpdated(true);
+      renderTables();
+    }
+
+    function clearAllData() {
+      if (dropRows.length === 0 && pickupRows.length === 0) return;
+      if (confirm('Kosongkan semua isi tabel DROP & PICK UP?')) {
+        dropRows = []; pickupRows = [];
+        document.getElementById('file-list-pickup').innerHTML = '';
+        document.getElementById('raw-ocr-box').value = '';
+        stampLastUpdated(false);
+        renderTables();
+      }
+    }
+
+    function loadSampleData() {
+      dropRows.push(
+        { id: Date.now() + 1, flight: 'IP', jam: '04:40', timeMinutes: 280, crewRon: '06 CREW', driver: 'Pak Budi' },
+        { id: Date.now() + 2, flight: 'IP', jam: '11:50', timeMinutes: 710, crewRon: '06 CREW', driver: 'Pak Agus' }
+      );
+
+      const samplePickup = `
+        LIST CREW RON SUPER JET
+        NO FLT NBR ROUTE FROM STA ROOM RMK RMK
+        1 IU721 LOP 17:00 4 2 CKPT/ 4 CABIN
+        2 ID6415 DPS 20:30 4 2 CKPT/ 4 CABIN
+        3 GA-347 DPS-SUB 19:10 GA-327 11:10 09:25 07 CREW 3 2
+        1 GA-322 CGK-SUB 10:25 GA-305 07:05 05:20 07 CREW 3 2
+        4 GA-324 CGK-SUB 21:50 GA-315 17:00 15:15 07 CREW 3 2
+        2 GA-973 MED-SUB 12:25 XCU GA-303 10:15 08:30 16 CREW 6 5
+        2 GA-326 CGK-SUB 16:15 GA-323 08:20 06:35 07 CREW 3 2
+        GA XCU CGK-SUB 15:10 04 CREW
+      `;
+      const samplePelitaPickup = `
+        ON Schedules
+        Crew Route: 08/12/2026 200
+        320 SUB Wed, 09 Dec 26 From: CGK Pick Up: Thu, 10 Dec 26 To: CGK Drop Off:
+        IN IP204 12:45 OUT IP213 04:15
+        IP204 : CGK - SUB | Crew Route: 08/12/2026 200
+        CPT GIANTARA DARMAPUTRA 59010707
+        FO IVAN ALVIANTO 12510829
+        CIC ALIFATUL HUYYAM 12510552
+        CC DAVIA SALMANANDA NAURA 12511100
+        CC DEWI INDRA PRATIWI 12511109
+        CC IGA MEILIANA PANGESTI 12511163
+      `;
+      parsePickupText(samplePickup);
+      parsePickupText(samplePelitaPickup);
+      stampLastUpdated(true);
+      sortAllAndRender();
+    }
+
+    // =========================================
+    // BAGIKAN TABEL TEKS RAPI (MONOSPACE) KE WHATSAPP
+    // =========================================
+    function padCell(str, len) {
+      const s = String(str || '-');
+      return s.length > len ? s.slice(0, len) : s.padEnd(len, ' ');
+    }
+
+    function compactCrewForWa(crewStr) {
+      const s = String(crewStr || '').trim().toUpperCase();
+      if (!s) return '-';
+      const ck = s.match(/(\d+)\s*CKPT.*?(\d+)\s*CAB/);
+      if (ck) return `${ck[1]}CK/${ck[2]}CB`;
+      const cr = s.match(/^0?(\d+)\s*CREW$/);
+      if (cr) return `${cr[1]} CRW`;
+      return s;
+    }
+
+    function shareTableTextToWhatsApp() {
+      if (dropRows.length === 0 && pickupRows.length === 0) {
+        return alert('Belum ada data jadwal DROP atau PICK UP untuk dibagikan ke WhatsApp.');
+      }
+
+      let msg = [];
+      msg.push('*TRANSPORT TODAY - HARRIS GUBENG*');
+      msg.push(`📅 ${formattedTableDate}`);
+      msg.push(`🕒 Update: ${lastUpdatedLabel}`);
+      msg.push('');
+
+      msg.push('*🛫 DROP*');
+      if (dropRows.length === 0) {
+        msg.push('_Belum ada jadwal DROP_');
+      } else {
+        let dropCrew = 0;
+        let tbl = [];
+        tbl.push('No|Flt|Jam  |Crew  |Driver');
+        tbl.push('--+---+-----+------+--------');
+        dropRows.forEach((r, i) => {
+          dropCrew += extractCrewNumber(r.crewRon);
+          tbl.push(
+            `${padCell(i + 1, 2)}|${padCell(r.flight, 3)}|${padCell(r.jam, 5)}|${padCell(compactCrewForWa(r.crewRon), 6)}|${(r.driver || '-').slice(0, 10)}`
+          );
+        });
+        tbl.push('--+---+-----+------+--------');
+        tbl.push(`TOTAL: ${dropCrew} CREW`);
+        msg.push('```');
+        msg.push(...tbl);
+        msg.push('```');
+      }
+
+      msg.push('');
+
+      msg.push('*🛬 PICK UP*');
+      if (pickupRows.length === 0) {
+        msg.push('_Belum ada jadwal PICK UP_');
+      } else {
+        let pickupCrew = 0;
+        let tbl = [];
+        tbl.push('No|Flight    |Route  |Jam  |Crew');
+        tbl.push('--+----------+-------+-----+-------');
+        pickupRows.forEach((r, i) => {
+          pickupCrew += extractCrewNumber(r.crewRon);
+          tbl.push(
+            `${padCell(i + 1, 2)}|${padCell(r.flight, 10)}|${padCell(r.route, 7)}|${padCell(r.jam, 5)}|${compactCrewForWa(r.crewRon)}`
+          );
+          if (r.driver) {
+            tbl.push(`  └ Drv: ${r.driver}`);
+          }
+        });
+        tbl.push('--+----------+-------+-----+-------');
+        tbl.push(`TOTAL: ${pickupCrew} CREW`);
+        msg.push('```');
+        msg.push(...tbl);
+        msg.push('```');
+      }
+
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(msg.join('\n'))}`;
+      window.open(waUrl, '_blank');
+    }
+
+    // =========================================
+    // BAGIKAN GAMBAR TABEL (PNG) KE WHATSAPP
+    // =========================================
+    function renderTransportTableToCanvas() {
+      const W = 980;
+      const padX = 28;
+      const rowH = 34;
+      const dropDisplayCount = Math.max(dropRows.length, 1);
+      const pickupDisplayCount = Math.max(pickupRows.length, 1);
+
+      const H = 120 + (3 + dropDisplayCount + 1) * rowH + 44 + (3 + pickupDisplayCount + 1) * rowH + 40;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.fillStyle = '#F37021';
+      ctx.fillRect(0, 0, W, 86);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 24px sans-serif';
+      ctx.fillText('TRANSPORT TODAY — HARRIS HOTEL GUBENG SURABAYA', padX, 38);
+      ctx.font = '600 15px sans-serif';
+      ctx.fillText(`Tanggal: ${formattedTableDate}   |   Update: ${lastUpdatedLabel}`, padX, 66);
+
+      function drawCell(x, y, w, h, text, bg, fg, bold = false) {
+        ctx.fillStyle = bg;
+        ctx.fillRect(x, y, w, h);
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x, y, w, h);
+        ctx.fillStyle = fg;
+        ctx.font = `${bold ? 'bold ' : ''}14px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(text || ''), x + w / 2, y + h / 2 + 1, w - 12);
+      }
+
+      let curY = 108;
+      const tableW = W - padX * 2;
+
+      const dropCols = [60, 170, 140, 270, tableW - (60 + 170 + 140 + 270)];
+      drawCell(padX, curY, tableW, rowH, 'DROP', '#1e293b', '#ffffff', true);
+      curY += rowH;
+
+      const dropHeaders = ['No', 'Nomber Flight', 'Jam', 'Crew Ron (Jumlah Crew)', 'Driver'];
+      let cx = padX;
+      dropHeaders.forEach((hText, idx) => {
+        drawCell(cx, curY, dropCols[idx], rowH, hText, '#f1f5f9', '#0f172a', true);
+        cx += dropCols[idx];
+      });
+      curY += rowH;
+
+      let totalDropCrew = 0;
+      if (dropRows.length === 0) {
+        drawCell(padX, curY, tableW, rowH, 'Belum ada jadwal DROP', '#ffffff', '#94a3b8', false);
+        curY += rowH;
+      } else {
+        dropRows.forEach((r, idx) => {
+          totalDropCrew += extractCrewNumber(r.crewRon);
+          const vals = [idx + 1, r.flight, r.jam, r.crewRon, r.driver];
+          cx = padX;
+          vals.forEach((v, ci) => {
+            drawCell(cx, curY, dropCols[ci], rowH, v, idx % 2 === 0 ? '#ffffff' : '#f8fafc', ci === 2 ? '#d95a0e' : '#0f172a', ci === 2);
+            cx += dropCols[ci];
+          });
+          curY += rowH;
+        });
+      }
+      drawCell(padX, curY, dropCols[0] + dropCols[1] + dropCols[2], rowH, 'TOTAL', '#fff3eb', '#0f172a', true);
+      drawCell(padX + dropCols[0] + dropCols[1] + dropCols[2], curY, dropCols[3], rowH, dropRows.length ? `${totalDropCrew} CREW` : '', '#fff3eb', '#d95a0e', true);
+      drawCell(padX + dropCols[0] + dropCols[1] + dropCols[2] + dropCols[3], curY, dropCols[4], rowH, '', '#fff3eb', '#0f172a', true);
+      curY += rowH + 34;
+
+      const puCols = [55, 160, 135, 140, 220, tableW - (55 + 160 + 135 + 140 + 220)];
+      drawCell(padX, curY, tableW, rowH, 'PICK UP', '#0369a1', '#ffffff', true);
+      curY += rowH;
+
+      const puHeaders = ['NO', 'FLIGHT NO', 'ROUTE', 'ARRIVAL (LOCAL)', 'TOTAL CREW RON', 'DRIVER'];
+      cx = padX;
+      puHeaders.forEach((hText, idx) => {
+        drawCell(cx, curY, puCols[idx], rowH, hText, '#f1f5f9', '#0f172a', true);
+        cx += puCols[idx];
+      });
+      curY += rowH;
+
+      let totalPuCrew = 0;
+      if (pickupRows.length === 0) {
+        drawCell(padX, curY, tableW, rowH, 'Belum ada jadwal PICK UP', '#ffffff', '#94a3b8', false);
+        curY += rowH;
+      } else {
+        pickupRows.forEach((r, idx) => {
+          totalPuCrew += extractCrewNumber(r.crewRon);
+          const vals = [idx + 1, r.flight, r.route, r.jam, r.crewRon, r.driver];
+          cx = padX;
+          vals.forEach((v, ci) => {
+            drawCell(cx, curY, puCols[ci], rowH, v, idx % 2 === 0 ? '#ffffff' : '#f8fafc', ci === 3 ? '#0284c7' : '#0f172a', ci === 3);
+            cx += puCols[ci];
+          });
+          curY += rowH;
+        });
+      }
+      drawCell(padX, curY, puCols[0] + puCols[1] + puCols[2] + puCols[3], rowH, 'TOTAL', '#f0f9ff', '#0f172a', true);
+      drawCell(padX + puCols[0] + puCols[1] + puCols[2] + puCols[3], curY, puCols[4], rowH, pickupRows.length ? `${totalPuCrew} CREW` : '', '#f0f9ff', '#0284c7', true);
+      drawCell(padX + puCols[0] + puCols[1] + puCols[2] + puCols[3] + puCols[4], curY, puCols[5], rowH, '', '#f0f9ff', '#0f172a', true);
+
+      return canvas;
+    }
+
+    async function shareTableImageToWhatsApp() {
+      if (dropRows.length === 0 && pickupRows.length === 0) {
+        return alert('Belum ada data jadwal DROP atau PICK UP untuk dijadikan gambar.');
+      }
+
+      const dateStr = document.getElementById('table-date-input').value || 'today';
+      const canvas = renderTransportTableToCanvas();
+      canvas.toBlob(async (blob) => {
+        const fileName = `Transport_Today_${dateStr}.png`;
+        const file = new File([blob], fileName, { type: 'image/png' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: 'Transport Today - HARRIS Hotel Gubeng',
+              text: `TRANSPORT TODAY (${formattedTableDate})`
+            });
+            return;
+          } catch (err) {
+            if (err.name === 'AbortError') return;
+          }
+        }
+
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        a.click();
+        URL.revokeObjectURL(url);
+        alert('Gambar tabel PNG berhasil diunduh! Silakan kirim gambar tersebut ke grup/kontak WhatsApp.');
+      }, 'image/png');
+    }
+
+    function copyToSpreadsheet() {
+      let lines = [
+        `TRANSPORT TODAY\tTanggal: ${formattedTableDate}\tUpdate: ${lastUpdatedLabel}`,
+        'DROP',
+        'No\tNomber Flight\tJam\tCrew Ron (Jumlah Crew)\tDriver'
+      ];
+      let dropCrew = 0;
+      dropRows.forEach((r, i) => { dropCrew += extractCrewNumber(r.crewRon); lines.push(`${i+1}\t${r.flight}\t${r.jam}\t${r.crewRon}\t${r.driver}`); });
+      lines.push(`TOTAL\t\t\t${dropCrew} CREW\t`);
+      lines.push('');
+      lines.push('PICK UP');
+      lines.push('NO\tFLIGHT NO\tROUTE\tARRIVAL (LOCAL TIME)\tTOTAL CREW RON\tDRIVER');
+      let pickupCrew = 0;
+      pickupRows.forEach((r, i) => { pickupCrew += extractCrewNumber(r.crewRon); lines.push(`${i+1}\t${r.flight}\t${r.route}\t${r.jam}\t${r.crewRon}\t${r.driver}`); });
+      lines.push(`TOTAL\t\t\t\t${pickupCrew} CREW\t`);
+
+      navigator.clipboard.writeText(lines.join('\n')).then(() => {
+        alert('Tabel berhasil disalin! Silakan Paste (Ctrl+V) ke Excel atau Google Sheets.');
+      });
+    }
+
+    function exportCSV() {
+      const dateStr = document.getElementById('table-date-input').value || 'today';
+      let csv = [
+        `"TRANSPORT TODAY","Tanggal: ${formattedTableDate}","Update: ${lastUpdatedLabel}"`,
+        'DROP',
+        'No,Nomber Flight,Jam,Crew Ron (Jumlah Crew),Driver'
+      ];
+      let dropCrew = 0;
+      dropRows.forEach((r, i) => { dropCrew += extractCrewNumber(r.crewRon); csv.push(`${i+1},"${r.flight}","${r.jam}","${r.crewRon}","${r.driver}"`); });
+      csv.push(`TOTAL,,,"${dropCrew} CREW",""`);
+      csv.push('');
+      csv.push('PICK UP');
+      csv.push('NO,FLIGHT NO,ROUTE,ARRIVAL (LOCAL TIME),TOTAL CREW RON,DRIVER');
+      let pickupCrew = 0;
+      pickupRows.forEach((r, i) => { pickupCrew += extractCrewNumber(r.crewRon); csv.push(`${i+1},"${r.flight}","${r.route}","${r.jam}","${r.crewRon}","${r.driver}"`); });
+      csv.push(`TOTAL,,,,"${pickupCrew} CREW",""`);
+
+      const blob = new Blob([csv.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Transport_Today_${dateStr}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    initTableDate();
+    renderTables();
+  </script>
+</body>
+</html>
