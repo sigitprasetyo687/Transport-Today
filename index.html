@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Transport Today - Conciarge HARRIS Hotel Gubeng Surabaya</title>
+  <title>Transport Today - Concierge HARRIS Hotel Gubeng Surabaya</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,7 +79,7 @@
     .nav-title p { font-size: 12px; color: var(--text-muted); }
     .btn-lock-app { background: #f1f5f9; border: 1px solid #cbd5e1; color: var(--text-main); padding: 9px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
 
-    .dashboard-container { max-width: 1360px; width: 100%; margin: 22px auto; padding: 0 16px; display: grid; grid-template-columns: 375px 1fr; gap: 22px; align-items: start; }
+    .dashboard-container { max-width: 1380px; width: 100%; margin: 22px auto; padding: 0 16px; display: grid; grid-template-columns: 375px 1fr; gap: 22px; align-items: start; }
     @media (max-width: 980px) {
       .dashboard-container { grid-template-columns: 1fr; }
       .welcome-typewriter { white-space: normal; border-right: none; width: auto; animation: none; }
@@ -98,6 +98,7 @@
     .airline-pill { background: #f8fafc; border: 1px solid #cbd5e1; color: var(--text-main); font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 8px; cursor: pointer; transition: 0.15s; }
     .airline-pill:hover, .airline-pill.active { background: var(--harris-orange); border-color: var(--harris-orange); color: white; }
     .airline-pill.blue:hover, .airline-pill.blue.active { background: var(--pickup-blue); border-color: var(--pickup-blue); color: white; }
+    .airline-pill.others { border-style: dashed; }
 
     .field-label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
     .manual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
@@ -142,8 +143,8 @@
     details.debug-box summary { cursor: pointer; font-weight: 700; color: var(--text-muted); }
     .debug-textarea { width: 100%; height: 110px; margin-top: 8px; padding: 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: monospace; font-size: 11px; resize: vertical; }
 
-    /* RINGKASAN PATOKAN JAM */
-    .jam-summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    /* RINGKASAN PATOKAN JAM & LEGENDA WARNA */
+    .jam-summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
     @media (max-width: 720px) { .jam-summary-grid { grid-template-columns: 1fr; } }
     .jam-summary-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; }
     .jam-summary-box.drop { border-left: 4px solid var(--harris-orange); }
@@ -156,6 +157,9 @@
     .jam-chip-flight { color: var(--text-muted); font-size: 11.5px; font-weight: 600; flex: 1; padding: 0 8px; }
     .jam-chip-pax { background: #0f172a; color: white; font-weight: 800; font-size: 11.5px; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
     .jam-empty-note { font-size: 12px; color: var(--text-muted); font-style: italic; }
+
+    .color-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; font-size: 11px; font-weight: 700; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px; border: 1px solid #cbd5e1; }
 
     /* TABEL OUTPUT & TOOLBAR */
     .output-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
@@ -177,24 +181,23 @@
     .sheet-date-main { color: #fdba74; font-size: 13px; font-weight: 700; }
     .sheet-date-updated { color: #94a3b8; font-size: 11px; margin-top: 2px; }
 
-    .transport-table { width: 100%; min-width: 720px; border-collapse: collapse; background: #000000; color: #ffffff; font-size: 12px; margin-bottom: 24px; }
+    .transport-table { width: 100%; min-width: 750px; border-collapse: collapse; background: #000000; color: #ffffff; font-size: 12px; margin-bottom: 24px; }
     .transport-table:last-child { margin-bottom: 4px; }
     .transport-table th, .transport-table td { border: 1px solid #d4d4d8; padding: 6px 8px; text-align: center; height: 32px; vertical-align: middle; }
-    .transport-table tr.section-banner td { font-weight: 700; font-size: 13.5px; letter-spacing: 0.6px; background: #0f0f0f; }
+    .transport-table tr.section-banner td { font-weight: 700; font-size: 13.5px; letter-spacing: 0.6px; background: #0f0f0f; color: #ffffff; }
     .transport-table tr.col-headers th { font-weight: 700; background: #141414; color: #f8fafc; font-size: 11.5px; }
     .transport-table tr.total-row td { font-weight: 800; background: #111827; color: #93c5fd; }
 
     .col-no { width: 42px; }
-    .col-flight { width: 122px; }
-    .col-route { width: 100px; }
-    .col-jam { width: 100px; }
-    .col-crew { min-width: 140px; }
+    .col-flight { width: 120px; }
+    .col-route { width: 95px; }
+    .col-jam { width: 110px; }
+    .col-crew { min-width: 195px; }
     .col-driver { min-width: 110px; }
     .col-act { width: 72px; }
 
-    .cell-edit { width: 100%; min-height: 20px; color: #ffffff; text-align: center; font-size: 12px; font-weight: 600; outline: none; line-height: 1.3; white-space: nowrap; padding: 2px 4px; }
-    .cell-edit.jam-highlight { color: #fdba74; font-weight: 800; }
-    .cell-edit:focus { background: rgba(243,112,33,0.25); border-radius: 4px; }
+    .cell-edit { width: 100%; min-height: 20px; color: inherit; text-align: center; font-size: 12px; font-weight: 700; outline: none; line-height: 1.3; white-space: normal; word-break: break-word; padding: 2px 4px; }
+    .cell-edit:focus { outline: 2px solid #F37021; border-radius: 4px; }
 
     .row-actions { display: flex; justify-content: center; gap: 4px; }
     .btn-row-act { background: #1e293b; border: 1px solid #475569; color: #e2e8f0; font-size: 11px; padding: 3px 6px; border-radius: 5px; cursor: pointer; }
@@ -203,6 +206,7 @@
     .helper-note { font-size: 12px; color: var(--text-muted); margin-top: 10px; line-height: 1.5; }
 
     @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       body { background: white; }
       .navbar, .left-column, .output-toolbar, .helper-note, .col-act, .no-print { display: none !important; }
       .dashboard-container { display: block; margin: 0; padding: 0; }
@@ -212,9 +216,8 @@
       .sheet-top-title, .sheet-date-main { color: black; font-weight: 800; }
       .sheet-date-updated { color: #334155; }
       .transport-table { background: white; color: black; }
-      .transport-table th, .transport-table td { border: 1px solid #000000; color: black; }
+      .transport-table th, .transport-table td { border: 1px solid #000000; }
       .transport-table tr.section-banner td, .transport-table tr.col-headers th, .transport-table tr.total-row td { background: #f1f5f9 !important; color: black !important; }
-      .cell-edit, .cell-edit.jam-highlight { color: black; }
     }
   </style>
 </head>
@@ -285,17 +288,18 @@
           <span class="section-tag tag-drop">Bagian 1 • DROP (Input Manual)</span>
           <div class="card-header">
             <h2>Input Jadwal DROP</h2>
-            <p>Isi identitas maskapai, jam leaving, jumlah crew, dan nama driver. Otomatis tersusun urut jam.</p>
+            <p>Pilih maskapai atau klik <strong>Others (Lainnya)</strong> untuk isi identitas flight manual.</p>
           </div>
 
           <span class="field-label">Pilih Cepat Maskapai:</span>
           <div class="airline-pills">
-            <button type="button" class="airline-pill active" onclick="pickDropAirline('IP', this)">IP (Pelita)</button>
-            <button type="button" class="airline-pill" onclick="pickDropAirline('GA', this)">GA (Garuda)</button>
-            <button type="button" class="airline-pill" onclick="pickDropAirline('IU', this)">IU (Super Jet)</button>
-            <button type="button" class="airline-pill" onclick="pickDropAirline('JT', this)">JT (Lion)</button>
-            <button type="button" class="airline-pill" onclick="pickDropAirline('ID', this)">ID (Batik)</button>
-            <button type="button" class="airline-pill" onclick="pickDropAirline('QG', this)">QG (Citilink)</button>
+            <button type="button" class="airline-pill active" onclick="pickDropAirline('IP', this, false)">IP (Pelita)</button>
+            <button type="button" class="airline-pill" onclick="pickDropAirline('GA', this, false)">GA (Garuda)</button>
+            <button type="button" class="airline-pill" onclick="pickDropAirline('IU', this, false)">IU (Super Jet)</button>
+            <button type="button" class="airline-pill" onclick="pickDropAirline('JT', this, false)">JT (Lion)</button>
+            <button type="button" class="airline-pill" onclick="pickDropAirline('ID', this, false)">ID (Batik)</button>
+            <button type="button" class="airline-pill" onclick="pickDropAirline('QG', this, false)">QG (Citilink)</button>
+            <button type="button" class="airline-pill others" onclick="pickDropAirline('', this, true)">Others (Lainnya)</button>
           </div>
 
           <div class="manual-grid">
@@ -328,7 +332,7 @@
           <span class="section-tag tag-pickup">Bagian 2 • PICK UP (Otomatis &amp; Manual)</span>
           <div class="card-header">
             <h2>Upload atau Input PICK UP</h2>
-            <p>Upload file <strong>JPG, PNG, PDF</strong> (termasuk <strong>Garuda XCU</strong>) atau tambahkan secara manual.</p>
+            <p>Upload file <strong>JPG, PNG, PDF</strong> atau input manual (pilih maskapai / <strong>Others</strong>).</p>
           </div>
 
           <input type="file" id="file-input-pickup" accept=".jpg,.jpeg,.png,.pdf" multiple hidden />
@@ -358,36 +362,37 @@
           <!-- INPUT MANUAL PICK UP -->
           <div class="sub-divider">
             <div class="sub-title">✍️ Input Manual PICK UP</div>
-            <span class="field-label">Pilih Cepat Awalan Maskapai:</span>
+            <span class="field-label">Pilih Cepat Maskapai:</span>
             <div class="airline-pills">
-              <button type="button" class="airline-pill blue" onclick="pickPickupAirline('GA-', this)">GA-</button>
-              <button type="button" class="airline-pill blue" onclick="pickPickupAirline('GA XCU', this)">GA XCU</button>
-              <button type="button" class="airline-pill blue" onclick="pickPickupAirline('IU', this)">IU</button>
-              <button type="button" class="airline-pill blue" onclick="pickPickupAirline('JT', this)">JT</button>
-              <button type="button" class="airline-pill blue" onclick="pickPickupAirline('ID', this)">ID</button>
-              <button type="button" class="airline-pill blue" onclick="pickPickupAirline('IP', this)">IP</button>
-              <button type="button" class="airline-pill blue" onclick="pickPickupAirline('QG', this)">QG</button>
+              <button type="button" class="airline-pill blue" onclick="pickPickupAirline('GA-', this, false)">GA-</button>
+              <button type="button" class="airline-pill blue" onclick="pickPickupAirline('GA XCU', this, false)">GA XCU</button>
+              <button type="button" class="airline-pill blue" onclick="pickPickupAirline('IU', this, false)">IU</button>
+              <button type="button" class="airline-pill blue" onclick="pickPickupAirline('JT', this, false)">JT</button>
+              <button type="button" class="airline-pill blue" onclick="pickPickupAirline('ID', this, false)">ID</button>
+              <button type="button" class="airline-pill blue" onclick="pickPickupAirline('IP', this, false)">IP</button>
+              <button type="button" class="airline-pill blue" onclick="pickPickupAirline('QG', this, false)">QG</button>
+              <button type="button" class="airline-pill blue others" onclick="pickPickupAirline('', this, true)">Others (Lainnya)</button>
             </div>
 
             <div class="manual-grid">
               <div>
-                <span class="field-label">Flight No</span>
-                <input type="text" id="pickup-flight" class="input-field blue" placeholder="GA-322 / GA XCU" />
+                <span class="field-label">Identitas / Flight No</span>
+                <input type="text" id="pickup-flight" class="input-field blue" placeholder="ID6134 / IU721" />
               </div>
               <div>
                 <span class="field-label">Route</span>
-                <input type="text" id="pickup-route" class="input-field blue" placeholder="CGK-SUB / LOP" />
+                <input type="text" id="pickup-route" class="input-field blue" placeholder="PKN / CGK-SUB" />
               </div>
             </div>
 
             <div class="manual-grid">
               <div>
-                <span class="field-label">Jam Arrival</span>
-                <input type="text" id="pickup-jam" class="input-field blue" inputmode="decimal" placeholder="10:25" />
+                <span class="field-label">Jam Arrival (STA)</span>
+                <input type="text" id="pickup-jam" class="input-field blue" inputmode="decimal" placeholder="10:55" />
               </div>
               <div>
-                <span class="field-label">Crew Ron / Pax</span>
-                <input type="text" id="pickup-crew" class="input-field blue" placeholder="7 / 2 CKPT/ 4 CABIN" />
+                <span class="field-label">Crew Ron / RMK</span>
+                <input type="text" id="pickup-crew" class="input-field blue" placeholder="2CKPT+4FA / 07 CREW" />
               </div>
             </div>
 
@@ -400,7 +405,7 @@
           </div>
 
           <button class="btn-secondary" style="margin-top: 10px;" onclick="loadSampleData()">
-            ✨ Muat Contoh Data (DROP + PICK UP)
+            ✨ Muat Contoh Data (Semua Warna Maskapai)
           </button>
 
           <details id="pickup-manual-details" class="debug-box">
@@ -455,6 +460,16 @@
           </div>
         </div>
 
+        <!-- LEGENDA WARNA MASKAPAI DROP & PICK UP -->
+        <div class="color-legend no-print">
+          <span class="legend-item" style="background:#FDECC8;color:#1E293B;">IU = Cream</span>
+          <span class="legend-item" style="background:#7F1D1D;color:#FFFFFF;">ID = Merah Tua</span>
+          <span class="legend-item" style="background:#DC2626;color:#FFFFFF;">JT = Merah</span>
+          <span class="legend-item" style="background:#1E3A8A;color:#FFFFFF;">IP = Biru Tua</span>
+          <span class="legend-item" style="background:#16A34A;color:#FFFFFF;">GA / XCU GA = Hijau</span>
+          <span class="legend-item" style="background:#ffffff;color:#0f172a;">Others = Netral</span>
+        </div>
+
         <div class="sheet-wrapper">
           <div class="sheet-top-bar">
             <div class="sheet-top-title">TRANSPORT TODAY</div>
@@ -488,7 +503,7 @@
                 <th rowspan="2" class="col-no">NO</th>
                 <th rowspan="2" class="col-flight">FLIGHT NO</th>
                 <th rowspan="2" class="col-route">ROUTE</th>
-                <th class="col-jam">ARRIVAL</th>
+                <th class="col-jam">ARRIVAL / STA</th>
                 <th class="col-crew">TOTAL</th>
                 <th rowspan="2" class="col-driver">DRIVER</th>
                 <th rowspan="2" class="col-act no-print">Aksi</th>
@@ -500,7 +515,7 @@
         </div>
 
         <p class="helper-note">
-          💡 <strong>Tips Bagikan ke WA:</strong> Pilih <strong>💬 Tabel Teks WA</strong> untuk kirim tabel teks rapi langsung ke chat WhatsApp, atau pilih <strong>🖼️ Gambar Tabel WA</strong> untuk mengirim tampilan tabel berbentuk gambar PNG yang 100% utuh.
+          💡 <strong>Info:</strong> Gunakan tombol <strong>Others (Lainnya)</strong> di bagian DROP maupun PICK UP jika ingin mengisi identitas atau nomor penerbangan di luar daftar maskapai utama secara manual.
         </p>
       </div>
     </main>
@@ -589,6 +604,31 @@
     }
 
     // =========================================
+    // TEMA WARNA MASKAPAI (BERLAKU UNTUK DROP & PICK UP)
+    // =========================================
+    function getAirlineTheme(flightStr, forLightDefault = false) {
+      const f = String(flightStr || '').toUpperCase().trim();
+      if (/^(?:IU)\b|^IU[-\s]?\d/i.test(f)) {
+        return { bg: '#FDECC8', fg: '#1E293B', timeFg: '#92400E' }; // IU = Cream
+      }
+      if (/^(?:ID)\b|^ID[-\s]?\d/i.test(f)) {
+        return { bg: '#7F1D1D', fg: '#FFFFFF', timeFg: '#FECACA' }; // ID = Merah Tua
+      }
+      if (/^(?:JT)\b|^JT[-\s]?\d/i.test(f)) {
+        return { bg: '#DC2626', fg: '#FFFFFF', timeFg: '#FEF08A' }; // JT = Merah
+      }
+      if (/^(?:IP)\b|^IP[-\s]?\d/i.test(f)) {
+        return { bg: '#1E3A8A', fg: '#FFFFFF', timeFg: '#BAE6FD' }; // IP = Biru Tua
+      }
+      if (/^(?:GA|XCU)\b|^GA[-\s]?\d|\bXCU\b/i.test(f)) {
+        return { bg: '#16A34A', fg: '#FFFFFF', timeFg: '#FEF08A' }; // GA / XCU GA = Hijau
+      }
+      return forLightDefault
+        ? { bg: '#FFFFFF', fg: '#0F172A', timeFg: '#0284C7' }
+        : { bg: '#000000', fg: '#FFFFFF', timeFg: '#fdba74' };
+    }
+
+    // =========================================
     // DATA & HELPER UMUM
     // =========================================
     let dropRows = [];
@@ -598,24 +638,36 @@
     function extractAirlineIdentity(flightStr) {
       const s = String(flightStr || '').trim().toUpperCase();
       if (!s) return '';
-      const m = s.match(/^([A-Z]{2}|8B)/);
+      // Hanya ambil kode maskapai jika diikuti angka (misal IP621 -> IP, GA-305 -> GA),
+      // jika isian manual Others seperti "VIP" / "CHARTER" / "SQ", biarkan utuh!
+      const m = s.match(/^([A-Z]{2}|8B)(?=[-\s]?\d)/);
       return m ? m[1] : s;
     }
 
     function normalizeOcrTimeString(str) {
       return String(str || '')
         .replace(/(\d{1,2})[;,](\d{2})/g, '$1:$2')
-        .replace(/(\d{1,2})[:.]([Oo])([Oo])/g, '$1:00')
-        .replace(/(\d{1,2})[:.](\d)([Oo])/g, '$1:$20')
-        .replace(/(\d{1,2})[:.]([Oo])(\d)/g, '$1:0$3');
+        .replace(/\b([Il])(\d[:.]\d{2})\b/g, '1$2')
+        .replace(/(\d{1,2}[:.])[Il](\d)\b/g, '$11$2')
+        .replace(/(\d{1,2}[:.]\d)[Il]\b/g, '$1$21')
+        .replace(/(\d{1,2})[:.]([OoDQ])([OoDQ])/g, '$1:00')
+        .replace(/(\d{1,2})[:.](\d)([OoDQ])/g, '$1:$20')
+        .replace(/(\d{1,2})[:.]([OoDQ])(\d)/g, '$1:0$3');
     }
 
-    function parseTimeToMinutes(timeStr) {
+    function parseTimeToMinutes(timeStr, allowSpacedOrYearDigits = false) {
       const norm = normalizeOcrTimeString(timeStr).trim();
       let match = norm.match(/\b([01]?\d|2[0-3])[:.]([0-5]\d)(?:\s*(AM|PM))?\b/i);
+      if (!match && allowSpacedOrYearDigits) {
+        match = norm.match(/\b([01]?\d|2[0-3])\s+([0-5]\d)\b/);
+      }
       if (!match) {
         const m4 = norm.match(/\b([01]\d|2[0-3])([0-5]\d)\b/);
-        if (m4 && !(parseInt(m4[0], 10) >= 2020 && parseInt(m4[0], 10) <= 2035)) match = m4;
+        if (m4) {
+          const numVal = parseInt(m4[0], 10);
+          const looksLikeYear = numVal >= 2024 && numVal <= 2035 && /\b(?:jan|feb|mar|apr|may|mei|jun|jul|aug|agu|sep|oct|okt|nov|dec|des)\b/i.test(norm);
+          if (!looksLikeYear) match = m4;
+        }
       }
       if (!match) {
         const m3 = norm.match(/^(\d)([0-5]\d)$/);
@@ -633,7 +685,10 @@
     function extractCrewNumber(crewStr) {
       const str = String(crewStr || '').trim();
       if (!str) return 0;
-      if (/(CKPT|COCKPIT|CPT|CABIN|CAB|CBN|FA|\/)/i.test(str)) {
+      const leadCrew = str.match(/^(\d+)\s*CREW\b/i);
+      if (leadCrew) return parseInt(leadCrew[1], 10);
+
+      if (/(CKPT|COCKPIT|CPT|CABIN|CAB|CBN|FA|\/|\+)/i.test(str)) {
         const nums = str.match(/\d+/g);
         return nums ? nums.reduce((sum, n) => sum + parseInt(n, 10), 0) : 0;
       }
@@ -644,11 +699,20 @@
     // =========================================
     // BAGIAN 1: INPUT MANUAL DROP
     // =========================================
-    function pickDropAirline(code, btnEl) {
-      document.getElementById('drop-flight').value = code;
+    function pickDropAirline(code, btnEl, isOther = false) {
+      const fltEl = document.getElementById('drop-flight');
       btnEl.parentElement.querySelectorAll('.airline-pill').forEach(b => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
-      document.getElementById('drop-jam').focus();
+
+      if (isOther) {
+        fltEl.value = '';
+        fltEl.placeholder = 'Ketik manual (misal: SQ / VIP)';
+        fltEl.focus();
+      } else {
+        fltEl.value = code;
+        fltEl.placeholder = 'IP / GA';
+        document.getElementById('drop-jam').focus();
+      }
     }
 
     function addDropManual() {
@@ -657,8 +721,8 @@
       const crewRaw = document.getElementById('drop-crew').value.trim().toUpperCase();
       const driverRaw = document.getElementById('drop-driver').value.trim();
 
-      if (!flightRaw) return alert('Isi identitas maskapai terlebih dahulu (contoh: IP, GA).');
-      const parsedJam = parseTimeToMinutes(jamRaw);
+      if (!flightRaw) return alert('Isi identitas flight terlebih dahulu (contoh: IP, GA, SQ, VIP).');
+      const parsedJam = parseTimeToMinutes(jamRaw, true);
       if (!parsedJam.jam) return alert('Isi jam dengan format yang benar (contoh: 04:40 atau 4.40 atau 11.50).');
       if (!crewRaw) return alert('Isi jumlah crew / pax (contoh: 6).');
 
@@ -676,7 +740,16 @@
       document.getElementById('drop-jam').value = '';
       document.getElementById('drop-crew').value = '';
       document.getElementById('drop-driver').value = '';
-      document.getElementById('drop-jam').focus();
+
+      // Jika sedang mode Others (Lainnya), kosongkan identitas flight juga agar siap input manual berikutnya
+      const activeDropPill = document.querySelector('#drop-flight').closest('.card').querySelector('.airline-pill.active');
+      if (activeDropPill && activeDropPill.classList.contains('others')) {
+        document.getElementById('drop-flight').value = '';
+        document.getElementById('drop-flight').focus();
+      } else {
+        document.getElementById('drop-jam').focus();
+      }
+
       stampLastUpdated(true);
       sortAllAndRender();
     }
@@ -691,12 +764,31 @@
     // =========================================
     // BAGIAN 2: UPLOAD OTOMATIS + INPUT MANUAL PICK UP
     // =========================================
-    function pickPickupAirline(prefix, btnEl) {
+    function pickPickupAirline(prefix, btnEl, isOther = false) {
       const fltEl = document.getElementById('pickup-flight');
-      fltEl.value = prefix;
       btnEl.parentElement.querySelectorAll('.airline-pill').forEach(b => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
+
+      if (isOther) {
+        fltEl.value = '';
+        fltEl.placeholder = 'Ketik manual (misal: SQ922 / QZ7620)';
+      } else {
+        fltEl.value = prefix;
+        fltEl.placeholder = 'ID6134 / IU721';
+      }
       fltEl.focus();
+    }
+
+    function formatManualPickupCrew(crewRaw) {
+      const s = crewRaw.trim().toUpperCase();
+      if (!s) return '';
+      if (/^\d+$/.test(s)) return `${s.padStart(2,'0')} CREW`;
+      if (/(CKPT|COCKPIT|CPT|CABIN|CAB|CBN|FA)/i.test(s) && !/\bCREW\b/i.test(s)) {
+        const nums = s.match(/\d+/g);
+        const total = nums ? nums.reduce((sum, n) => sum + parseInt(n, 10), 0) : 0;
+        if (total > 0) return `${String(total).padStart(2,'0')} CREW (RMK: ${s})`;
+      }
+      return s;
     }
 
     function addPickupManual() {
@@ -706,16 +798,16 @@
       const crewRaw = document.getElementById('pickup-crew').value.trim().toUpperCase();
       const driver = document.getElementById('pickup-driver').value.trim();
 
-      if (!flight) return alert('Isi Flight No PICK UP (contoh: GA-322, GA XCU, IU721, IP204).');
-      const parsedJam = parseTimeToMinutes(jamRaw);
-      if (!parsedJam.jam) return alert('Isi Jam Arrival dengan format yang benar (contoh: 10:25 atau 10.25).');
+      if (!flight) return alert('Isi Identitas / Flight No PICK UP (contoh: ID6134, IU721, SQ922).');
+      const parsedJam = parseTimeToMinutes(jamRaw, true);
+      if (!parsedJam.jam) return alert('Isi Jam Arrival (STA) dengan format yang benar (contoh: 10:55 atau 17:15).');
 
-      const formattedCrew = /^\d+$/.test(crewRaw) ? `${crewRaw.padStart(2,'0')} CREW` : crewRaw;
+      const formattedCrew = formatManualPickupCrew(crewRaw);
 
       pickupRows.push({
         id: Date.now() + Math.random(),
         flight,
-        route: fixSubAirportTypo(route),
+        route: fixAirportTypo(route),
         jam: parsedJam.jam,
         timeMinutes: parsedJam.timeMinutes,
         crewRon: formattedCrew,
@@ -887,17 +979,20 @@
       let pLow = 0, pHigh = 255, acc = 0;
       for (let v = 0; v < 256; v++) {
         acc += hist[v];
-        if (acc <= totalSamples * 0.04) pLow = v;
-        if (acc <= totalSamples * 0.80) pHigh = v;
+        if (acc <= totalSamples * 0.03) pLow = v;
+        if (acc <= totalSamples * 0.72) pHigh = v;
       }
-      const range = Math.max(40, pHigh - pLow);
+      const effectiveHigh = (!isDarkBg && pHigh >= 238) ? 210 : Math.max(pLow + 45, pHigh);
+      const range = Math.max(40, effectiveHigh - pLow);
 
       for (let i = 0; i < d.length; i += 4) {
         let gray = 0.299 * d[i] + 0.587 * d[i+1] + 0.114 * d[i+2];
         if (isDarkBg) gray = 255 - gray;
-        let stretched = ((gray - pLow) / range) * 255;
-        stretched = stretched < 0 ? 0 : (stretched > 255 ? 255 : stretched);
-        d[i] = d[i+1] = d[i+2] = stretched;
+        let norm = (gray - pLow) / range;
+        norm = norm < 0 ? 0 : (norm > 1 ? 1 : norm);
+        if (!isDarkBg && pHigh >= 238) norm = Math.pow(norm, 1.85);
+        const val = Math.round(norm * 255);
+        d[i] = d[i+1] = d[i+2] = val;
       }
       if (stripGridLines) removeTableGridLines(d, canvas.width, canvas.height);
       ctx.putImageData(imgData, 0, 0);
@@ -948,7 +1043,7 @@
 
       const heights = words.map(w => w.height).sort((a, b) => a - b);
       const medH = heights[Math.floor(heights.length / 2)] || 20;
-      const yTolerance = medH * 0.72;
+      const yTolerance = medH * 0.82;
 
       words.sort((a, b) => a.yCenter - b.yCenter);
 
@@ -991,14 +1086,24 @@
       for (let i = 1; i <= pdf.numPages; i++) {
         const page = await pdf.getPage(i);
         const content = await page.getTextContent();
-        let linesMap = {};
-        for (const item of content.items) {
-          const y = Math.round(item.transform[5] / 4) * 4;
-          if (!linesMap[y]) linesMap[y] = [];
-          linesMap[y].push({ x: item.transform[4], str: item.str });
+        const items = content.items
+          .filter(it => it.str && it.str.trim())
+          .map(it => ({ x: it.transform[4], y: it.transform[5], str: it.str.trim() }))
+          .sort((a, b) => b.y - a.y);
+
+        const pdfRows = [];
+        for (const it of items) {
+          const last = pdfRows[pdfRows.length - 1];
+          if (last && Math.abs(it.y - last.avgY) <= 7) {
+            last.items.push(it);
+            last.avgY = last.items.reduce((s, o) => s + o.y, 0) / last.items.length;
+          } else {
+            pdfRows.push({ avgY: it.y, items: [it] });
+          }
         }
-        const sortedY = Object.keys(linesMap).sort((a, b) => b - a);
-        for (const y of sortedY) fullText += linesMap[y].sort((a, b) => a.x - b.x).map(o => o.str).join(' ') + '\n';
+        for (const row of pdfRows) {
+          fullText += row.items.sort((a, b) => a.x - b.x).map(o => o.str).join(' ') + '\n';
+        }
         showProgress(`PDF halaman ${i}/${pdf.numPages}`, (i / pdf.numPages) * 100);
       }
 
@@ -1024,7 +1129,7 @@
     }
 
     // =========================================
-    // PARSER OTOMATIS PICK UP (GARUDA + XCU, LION/BATIK, SUPER JET & PELITA AIR)
+    // PARSER OTOMATIS PICK UP (GARUDA+XCU, IU, ID, JT & IP)
     // =========================================
     function isPelitaAirFormat(rawText) {
       const hasIP = /\b(?:IP|1P|lP)[-\s]?\d{2,4}\b/i.test(rawText);
@@ -1039,9 +1144,11 @@
       return raw.toUpperCase().replace(/^[1L]P/, 'IP').replace(/[-\s]+/g, '');
     }
 
-    function fixSubAirportTypo(routeStr) {
+    function fixAirportTypo(routeStr) {
       if (!routeStr) return '';
-      return routeStr.replace(/-[S5][UO0][B8E3FP]$/i, '-SUB');
+      return routeStr
+        .replace(/^(?:C[C6G][Kk]|COK)-/i, 'CGK-')
+        .replace(/-[S5][UO0][B8E3FP]$/i, '-SUB');
     }
 
     function parsePelitaPickupText(rawText) {
@@ -1058,8 +1165,11 @@
       }
 
       for (const line of lines) {
-        if (/^Crew\s*Route\b/i.test(line) && currentCard && (currentCard.inFlight || currentCard.crewCount > 0)) {
-          currentCard = null; continue;
+        if (/^Crew\s*Route\b/i.test(line)) {
+          if (currentCard && currentCard.crewCount > 0) {
+            currentCard = null;
+          }
+          continue;
         }
 
         const fromMatch = line.match(/\bFrom\s*[:\-]?\s*([A-Z]{3})\b/i);
@@ -1090,19 +1200,23 @@
           continue;
         }
 
-        const routeHeaderMatch = line.match(/\b((?:IP|1P|lP)[-\s]?\d{2,4})\s*[:\-]\s*([A-Z]{3})\s*[-–\/]\s*([A-Z0-9]{3})\b/i);
+        const routeHeaderMatch = line.match(/\b((?:IP|1P|lP)[-\s]?\d{2,4})\s*[:\-]\s*([A-Z0-9]{3})\s*[-–\/]\s*([A-Z0-9]{3})\b/i);
         if (routeHeaderMatch) {
           const hdrFlight = normalizePelitaCode(routeHeaderMatch[1]);
-          if (currentCard && currentCard.inFlight && currentCard.inFlight !== hdrFlight && currentCard.crewCount > 0) currentCard = null;
+          if (currentCard && currentCard.inFlight && currentCard.inFlight !== hdrFlight && currentCard.crewCount > 0) {
+            currentCard = null;
+          }
           const card = ensureCard();
           if (!card.inFlight) card.inFlight = hdrFlight;
-          card.route = fixSubAirportTypo(`${routeHeaderMatch[2].toUpperCase()}-${routeHeaderMatch[3].toUpperCase()}`);
+          card.route = fixAirportTypo(`${routeHeaderMatch[2].toUpperCase()}-${routeHeaderMatch[3].toUpperCase()}`);
           continue;
         }
 
+        if (/^\s*Rank\b/i.test(line) && /\bName\b/i.test(line)) continue;
+
         if (currentCard) {
           const cleanCrewLine = line.replace(/^[^A-Za-z0-9]+/, '').trim();
-          const hasRankPrefix = /^(?:CPT|CAPT|CP|OPT|FO|F0|FD|EO|SO|CIC|C1C|ClC|GIC|CC|OC|GC|GG|FA|CA)\b/i.test(cleanCrewLine);
+          const hasRankPrefix = /^(?:C\s*P\s*T|CAPT|CP|OPT|F\s*[O0D]|E\s*O|SO|C\s*[I1l]\s*C|GIC|C\s*C|O\s*C|GC|GG|CE|FA|CA)\b/i.test(cleanCrewLine);
           const hasEmployeeIdAndName = /\b\d{6,9}\b/.test(cleanCrewLine) && /[A-Za-z]{4,}/.test(cleanCrewLine) && !/\b(?:Crew\s*Route|ON\s*Schedules|IP\d+)\b/i.test(cleanCrewLine);
 
           if (hasRankPrefix || hasEmployeeIdAndName) {
@@ -1114,13 +1228,13 @@
       let added = 0;
       for (const c of cards) {
         if (!c.inFlight) continue;
-        const route = c.route || (c.fromCode ? `${c.fromCode}-SUB` : '');
+        const rawRoute = c.route || (c.fromCode ? `${c.fromCode}-SUB` : '');
         const parsedJam = parseTimeToMinutes(c.inJam);
         const crewRon = c.crewCount > 0 ? `${String(c.crewCount).padStart(2, '0')} CREW` : '';
         pickupRows.push({
           id: Date.now() + Math.random(),
           flight: c.inFlight,
-          route: fixSubAirportTypo(route),
+          route: fixAirportTypo(rawRoute),
           jam: parsedJam.jam,
           timeMinutes: parsedJam.timeMinutes,
           crewRon,
@@ -1141,7 +1255,7 @@
         else if (prefix === '1D') prefix = 'ID';
         else if (prefix === '1W') prefix = 'IW';
         else if (prefix === '1P' || prefix === 'LP') prefix = 'IP';
-        else if (prefix === 'J7' || prefix === 'JI') prefix = 'JT';
+        else if (prefix === 'J7' || prefix === 'JI' || prefix === '1T') prefix = 'JT';
 
         if (!/^[A-Z]{2}$/.test(prefix) && prefix !== '8B') continue;
         if (nonAirlineCodes.includes(prefix)) continue;
@@ -1154,18 +1268,74 @@
     }
 
     function extractCrewRonField(workStr) {
-      const normalized = workStr.replace(/\bCKP[T71I]\b/gi, 'CKPT').replace(/\bCAB[1I]N\b/gi, 'CABIN');
+      const normalized = workStr
+        .replace(/\bCKP[T71I]\b/gi, 'CKPT')
+        .replace(/CKP[T71I]/gi, 'CKPT')
+        .replace(/\bCAB[1I]N\b/gi, 'CABIN')
+        .replace(/(\d\s*)F4\b/gi, '$1FA');
 
-      const rmkTwoPart = normalized.match(/\b(\d+\s*(?:CKPT|COCKPIT|CPT|CAPT)\s*[\/,&+\-]?\s*\d+\s*(?:CABIN|CAB|CBN|FA|CA))\b/i);
-      if (rmkTwoPart) return { crewRon: rmkTwoPart[1].toUpperCase().replace(/\s*\/\s*/, '/ '), raw: rmkTwoPart[0] };
+      const rmkTwoPart = normalized.match(/\b(\d+\s*(?:CKPT|COCKPIT|CPT|CAPT)\s*[\/,&+\-]\s*\d+\s*(?:CABIN|CAB|CBN|FA|CA))\b/i);
+      if (rmkTwoPart) {
+        const rmkClean = rmkTwoPart[1].toUpperCase().replace(/\s*\/\s*/, '/ ').replace(/\s*\+\s*/, '+');
+        const nums = rmkClean.match(/\d+/g);
+        const total = nums ? nums.reduce((s, n) => s + parseInt(n, 10), 0) : 0;
+        const crewRon = total > 0
+          ? `${String(total).padStart(2, '0')} CREW (RMK: ${rmkClean})`
+          : `RMK: ${rmkClean}`;
+        return { crewRon, raw: rmkTwoPart[0] };
+      }
 
-      const rmkSinglePart = normalized.match(/\b(\d+\s*(?:CKPT|COCKPIT|CPT|CABIN|CAB|CBN))\b/i);
-      if (rmkSinglePart) return { crewRon: rmkSinglePart[1].toUpperCase(), raw: rmkSinglePart[0] };
+      const rmkSinglePart = normalized.match(/\b(\d+\s*(?:CKPT|COCKPIT|CPT|CABIN|CAB|CBN|FA))\b/i);
+      if (rmkSinglePart) {
+        const rmkClean = rmkSinglePart[1].toUpperCase();
+        const m = rmkClean.match(/\d+/);
+        const total = m ? parseInt(m[0], 10) : 0;
+        const crewRon = total > 0
+          ? `${String(total).padStart(2, '0')} CREW (RMK: ${rmkClean})`
+          : `RMK: ${rmkClean}`;
+        return { crewRon, raw: rmkSinglePart[0] };
+      }
 
       const crewMatch = normalized.match(/\b(\d{1,3})\s*(?:CREW|RON|PAX|ORG|ORANG|PERSONIL|GUEST|TAMU|PX)\b/i);
-      if (crewMatch) return { crewRon: `${crewMatch[1].padStart(2,'0')} CREW`, raw: crewMatch[0] };
+      if (crewMatch) {
+        return {
+          crewRon: `${crewMatch[1].padStart(2, '0')} CREW`,
+          raw: crewMatch[0]
+        };
+      }
 
       return { crewRon: '', raw: '' };
+    }
+
+    function extractStaOrTimeFromWork(workStr, allowLoose = true) {
+      let timeMatch = workStr.match(/\b([01]?\d|2[0-3])[:.]([0-5]\d)(?:\s*(AM|PM))?(?:\s*WIB|\s*LT)?\b/i);
+      if (!timeMatch && allowLoose) {
+        timeMatch = workStr.match(/\b([01]\d|2[0-3])\s+([0-5]\d)\b/);
+      }
+      if (!timeMatch && allowLoose) {
+        const m4 = workStr.match(/\b([01]\d|2[0-3])([0-5]\d)\b/);
+        if (m4) {
+          const val = parseInt(m4[0], 10);
+          const looksLikeYear = val >= 2024 && val <= 2035 && /\b(?:jan|feb|mar|apr|may|mei|jun|jul|aug|agu|sep|oct|okt|nov|dec|des|desember)\b/i.test(workStr);
+          if (!looksLikeYear) timeMatch = m4;
+        }
+      }
+      if (!timeMatch) return { jam: '', timeMinutes: 9999, raw: '' };
+      const parsed = parseTimeToMinutes(timeMatch[0], true);
+      return { jam: parsed.jam, timeMinutes: parsed.timeMinutes, raw: timeMatch[0] };
+    }
+
+    function extractRouteFromWork(workStr) {
+      const routePairMatch = workStr.match(/\b([A-Za-z0-9]{3})\s*[-–\/]\s*([A-Za-z0-9]{3})\b/);
+      if (routePairMatch) {
+        return fixAirportTypo(`${routePairMatch[1].toUpperCase()}-${routePairMatch[2].toUpperCase()}`);
+      }
+      const nonAirportWords = ['FLT','NBR','STA','STD','RMK','WIN','NOO','PAX','ORG','RON','CRE','CRO','KEC','FAX','WON','AAN','MET','DEN','JAN','FEB','MAR','APR','MEI','MAY','JUN','JUL','AUG','AGU','SEP','OCT','OKT','NOV','DES','DEC','TGL','JAM','XCU','XCV','CPT','CAB','CBN','WIB','AIR','JET','LION'];
+      for (const sc of workStr.matchAll(/\b([A-Za-z]{3})\b/g)) {
+        const code = sc[1].toUpperCase();
+        if (!nonAirportWords.includes(code)) return code;
+      }
+      return '';
     }
 
     function parsePickupText(rawText) {
@@ -1176,6 +1346,7 @@
 
       const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       let addedCount = 0;
+      let lastAddedRow = null;
 
       for (const rawLine of lines) {
         let cleanLine = rawLine.replace(/[\|\[\]\_]/g, ' ').replace(/\t+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -1184,26 +1355,20 @@
 
         const hasClockTime = /\b([01]?\d|2[0-3])[:.]([0-5]\d)\b/.test(cleanLine);
         if (!hasClockTime && /\b(list\s*crew|harris\s*hotel|flt\s*nbr|route\s*from|flight\s*no|nomber\s*flight|local\s*time|leaving\s*time|single|twin|transport\s*today)\b/i.test(cleanLine)) continue;
-        if (/^(tanggal|tgl|date)\b/i.test(cleanLine) || /\b(jan|feb|mar|apr|may|mei|jun|jul|aug|agu|sep|oct|okt|nov|dec|des)\s+20\d{2}\b/i.test(cleanLine)) continue;
+        if (/^(tanggal|tgl|date)\b/i.test(cleanLine) || /\b(jan|feb|mar|apr|may|mei|jun|jul|aug|agu|sep|oct|okt|nov|dec|des|desember)\s+20\d{2}\b/i.test(cleanLine)) continue;
         if (/^(drop(\s*off)?|pick\s*up|pickup|departure|arrival|standart|active|from|room|rmk|sta|std|no)$/i.test(cleanLine)) continue;
         if (/^total\b/i.test(cleanLine) && !hasClockTime) continue;
 
         let work = cleanLine.replace(/^\s*\d{1,2}[\.\)]?\s+(?=[A-Za-z0-9])/, '').trim();
 
-        // Cek apakah baris mengandung kata Garuda XCU (Extra Crew)
         const xcuMatch = work.match(/\b(?:XCU|XCV)\b/i);
         const hasXcu = Boolean(xcuMatch);
-        if (xcuMatch) {
-          work = work.replace(/\b(?:XCU|XCV)\b/gi, ' ');
-        }
+        if (xcuMatch) work = work.replace(/\b(?:XCU|XCV)\b/gi, ' ');
 
         const fltInfo = extractFlightNo(work);
         let flight = fltInfo.flight;
         if (fltInfo.raw) work = work.replace(fltInfo.raw, ' ');
 
-        // Jika ada XCU (Extra Crew Garuda):
-        // - Jika sudah ada flight (misal GA-973), tandai menjadi "GA-973 XCU"
-        // - Jika tidak ada nomor flight berangka (misal hanya tertulis "XCU" atau "GA XCU"), masukkan sebagai "GA XCU" / "XCU"
         if (hasXcu) {
           if (flight) {
             flight = `${flight} XCU`;
@@ -1214,45 +1379,52 @@
           }
         }
 
-        if (!flight) continue;
+        if (!flight) {
+          if (lastAddedRow && (!lastAddedRow.jam || !lastAddedRow.crewRon)) {
+            const orphanCrew = extractCrewRonField(work);
+            if (orphanCrew.raw) work = work.replace(orphanCrew.raw, ' ');
+            const orphanTime = extractStaOrTimeFromWork(work, true);
+            const orphanRoute = extractRouteFromWork(work);
+
+            let merged = false;
+            if (!lastAddedRow.jam && orphanTime.jam) {
+              lastAddedRow.jam = orphanTime.jam;
+              lastAddedRow.timeMinutes = orphanTime.timeMinutes;
+              merged = true;
+            }
+            if (!lastAddedRow.crewRon && orphanCrew.crewRon) {
+              lastAddedRow.crewRon = orphanCrew.crewRon;
+              merged = true;
+            }
+            if (!lastAddedRow.route && orphanRoute) {
+              lastAddedRow.route = orphanRoute;
+              merged = true;
+            }
+            if (merged) continue;
+          }
+          continue;
+        }
 
         const crewInfo = extractCrewRonField(work);
         const crewRon = crewInfo.crewRon;
         if (crewInfo.raw) work = work.replace(crewInfo.raw, ' ');
 
-        let jam = '', timeMinutes = 9999;
-        let timeMatch = work.match(/\b([01]?\d|2[0-3])[:.]([0-5]\d)(?:\s*(AM|PM))?(?:\s*WIB|\s*LT)?\b/i);
-        if (!timeMatch) {
-          const m4 = work.match(/\b([01]\d|2[0-3])([0-5]\d)\b/);
-          if (m4 && !(parseInt(m4[0], 10) >= 2020 && parseInt(m4[0], 10) <= 2035)) timeMatch = m4;
-        }
-        if (timeMatch) {
-          const parsed = parseTimeToMinutes(timeMatch[0]);
-          jam = parsed.jam; timeMinutes = parsed.timeMinutes;
-          work = work.replace(timeMatch[0], ' ');
-        }
+        const timeInfo = extractStaOrTimeFromWork(work, true);
+        if (timeInfo.raw) work = work.replace(timeInfo.raw, ' ');
 
-        let route = '';
-        const routePairMatch = work.match(/\b([A-Za-z]{3})\s*[-–\/]\s*([A-Za-z0-9]{3})\b/);
-        if (routePairMatch) {
-          route = fixSubAirportTypo(`${routePairMatch[1].toUpperCase()}-${routePairMatch[2].toUpperCase()}`);
-        } else {
-          const nonAirportWords = ['FLT','NBR','STA','STD','RMK','WIN','NOO','PAX','ORG','RON','CRE','CRO','KEC','FAX','WON','AAN','MET','DEN','JAN','FEB','MAR','APR','MEI','MAY','JUN','JUL','AUG','AGU','SEP','OCT','OKT','NOV','DES','DEC','TGL','JAM','XCU','XCV','CPT','CAB','CBN','WIB','AIR','JET','LION'];
-          for (const sc of work.matchAll(/\b([A-Za-z]{3})\b/g)) {
-            const code = sc[1].toUpperCase();
-            if (!nonAirportWords.includes(code)) { route = code; break; }
-          }
-        }
+        const route = extractRouteFromWork(work);
 
-        pickupRows.push({
+        const newRow = {
           id: Date.now() + Math.random(),
           flight,
           route,
-          jam,
-          timeMinutes,
+          jam: timeInfo.jam,
+          timeMinutes: timeInfo.timeMinutes,
           crewRon,
           driver: ''
-        });
+        };
+        pickupRows.push(newRow);
+        lastAddedRow = newRow;
         addedCount++;
       }
 
@@ -1287,8 +1459,9 @@
       return String(val || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
 
-    function makeEditableCell(type, id, field, value, extraClass = '') {
-      return `<div class="cell-edit ${extraClass}" contenteditable="true"
+    function makeEditableCell(type, id, field, value, customColor = '') {
+      const styleAttr = customColor ? `style="color:${customColor};"` : '';
+      return `<div class="cell-edit" ${styleAttr} contenteditable="true"
         onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}"
         onblur="updateCell('${type}', ${id}, '${field}', this.innerText)">${escapeHtml(value)}</div>`;
     }
@@ -1334,14 +1507,15 @@
         if (i < dropRows.length) {
           const r = dropRows[i];
           totalCrewCount += extractCrewNumber(r.crewRon);
+          const theme = getAirlineTheme(r.flight, false);
           html += `
-            <tr>
+            <tr style="background:${theme.bg};color:${theme.fg};">
               <td>${i + 1}</td>
               <td>${makeEditableCell('DROP', r.id, 'flight', r.flight)}</td>
-              <td>${makeEditableCell('DROP', r.id, 'jam', r.jam, 'jam-highlight')}</td>
+              <td>${makeEditableCell('DROP', r.id, 'jam', r.jam, theme.timeFg)}</td>
               <td>${makeEditableCell('DROP', r.id, 'crewRon', r.crewRon)}</td>
               <td>${makeEditableCell('DROP', r.id, 'driver', r.driver)}</td>
-              <td class="col-act no-print">
+              <td class="col-act no-print" style="background:#000000;">
                 <div class="row-actions">
                   <button class="btn-row-act" title="Pindah ke PICK UP" onclick="moveRow('DROP', ${r.id})">⇄</button>
                   <button class="btn-row-act btn-row-del" title="Hapus" onclick="deleteRow('DROP', ${r.id})">✕</button>
@@ -1371,15 +1545,16 @@
         if (i < pickupRows.length) {
           const r = pickupRows[i];
           totalCrewCount += extractCrewNumber(r.crewRon);
+          const theme = getAirlineTheme(r.flight, false);
           html += `
-            <tr>
+            <tr style="background:${theme.bg};color:${theme.fg};">
               <td>${i + 1}</td>
               <td>${makeEditableCell('PICK UP', r.id, 'flight', r.flight)}</td>
               <td>${makeEditableCell('PICK UP', r.id, 'route', r.route)}</td>
-              <td>${makeEditableCell('PICK UP', r.id, 'jam', r.jam, 'jam-highlight')}</td>
+              <td>${makeEditableCell('PICK UP', r.id, 'jam', r.jam, theme.timeFg)}</td>
               <td>${makeEditableCell('PICK UP', r.id, 'crewRon', r.crewRon)}</td>
               <td>${makeEditableCell('PICK UP', r.id, 'driver', r.driver)}</td>
-              <td class="col-act no-print">
+              <td class="col-act no-print" style="background:#000000;">
                 <div class="row-actions">
                   <button class="btn-row-act" title="Pindah ke DROP" onclick="moveRow('PICK UP', ${r.id})">⇄</button>
                   <button class="btn-row-act btn-row-del" title="Hapus" onclick="deleteRow('PICK UP', ${r.id})">✕</button>
@@ -1454,33 +1629,50 @@
     function loadSampleData() {
       dropRows.push(
         { id: Date.now() + 1, flight: 'IP', jam: '04:40', timeMinutes: 280, crewRon: '06 CREW', driver: 'Pak Budi' },
-        { id: Date.now() + 2, flight: 'IP', jam: '11:50', timeMinutes: 710, crewRon: '06 CREW', driver: 'Pak Agus' }
+        { id: Date.now() + 2, flight: 'GA', jam: '06:30', timeMinutes: 390, crewRon: '07 CREW', driver: 'Pak Slamet' },
+        { id: Date.now() + 3, flight: 'IU', jam: '08:15', timeMinutes: 495, crewRon: '06 CREW', driver: 'Pak Rudi' },
+        { id: Date.now() + 4, flight: 'ID', jam: '10:00', timeMinutes: 600, crewRon: '06 CREW', driver: 'Pak Eko' },
+        { id: Date.now() + 5, flight: 'JT', jam: '11:50', timeMinutes: 710, crewRon: '06 CREW', driver: 'Pak Agus' }
       );
 
       const samplePickup = `
-        LIST CREW RON SUPER JET
-        NO FLT NBR ROUTE FROM STA ROOM RMK RMK
+        HARRIS HOTEL
+        Tanggal : 12 DESEMBER 2026
+        NO FLT NBR ROUTE FROM STA ROOM RMK
+        1 ID6134 PKN 10:55 4 2CKPT+4FA
+        2 ID7515 HLP 17:15 4 2CKPT+4FA
         1 IU721 LOP 17:00 4 2 CKPT/ 4 CABIN
-        2 ID6415 DPS 20:30 4 2 CKPT/ 4 CABIN
-        3 GA-347 DPS-SUB 19:10 GA-327 11:10 09:25 07 CREW 3 2
+        2 JT690 CGK 14:20 4 2 CKPT/ 4 CABIN
         1 GA-322 CGK-SUB 10:25 GA-305 07:05 05:20 07 CREW 3 2
-        4 GA-324 CGK-SUB 21:50 GA-315 17:00 15:15 07 CREW 3 2
         2 GA-973 MED-SUB 12:25 XCU GA-303 10:15 08:30 16 CREW 6 5
-        2 GA-326 CGK-SUB 16:15 GA-323 08:20 06:35 07 CREW 3 2
         GA XCU CGK-SUB 15:10 04 CREW
       `;
       const samplePelitaPickup = `
         ON Schedules
         Crew Route: 08/12/2026 200
         320 SUB Wed, 09 Dec 26 From: CGK Pick Up: Thu, 10 Dec 26 To: CGK Drop Off:
-        IN IP204 12:45 OUT IP213 04:15
-        IP204 : CGK - SUB | Crew Route: 08/12/2026 200
+        IN IP204 11:50 OUT IP213 04:15
+        IP204 : CCK - SUB
+        Crew Route: 08/12/2026 200
+        Rank Name ID
         CPT GIANTARA DARMAPUTRA 59010707
         FO IVAN ALVIANTO 12510829
         CIC ALIFATUL HUYYAM 12510552
         CC DAVIA SALMANANDA NAURA 12511100
         CC DEWI INDRA PRATIWI 12511109
         CC IGA MEILIANA PANGESTI 12511163
+        Crew Route: 09/12/2026 107
+        320 SUB Wed, 09 Dec 26 From: CGK Pick Up: Thu, 10 Dec 26 To: CGK Drop Off:
+        IN IP212 21:35 OUT IP205 11:00
+        IP212 : CGK - SUB
+        Crew Route: 09/12/2026 107
+        Rank Name ID
+        CPT MARTWIN WESSY DHARTA R 12510975
+        FO STEFAN RILO MATASAK 12511305
+        CIC CIKENI MARETAFURI 12510562
+        CC REZITA NURUL MAGFIROH 12511462
+        CC MARYAM FILDZA FAKHIRA 12511464
+        CC CHELSEA LYNN FRAMPTON 12511468
       `;
       parsePickupText(samplePickup);
       parsePickupText(samplePelitaPickup);
@@ -1499,8 +1691,14 @@
     function compactCrewForWa(crewStr) {
       const s = String(crewStr || '').trim().toUpperCase();
       if (!s) return '-';
-      const ck = s.match(/(\d+)\s*CKPT.*?(\d+)\s*CAB/);
-      if (ck) return `${ck[1]}CK/${ck[2]}CB`;
+      const totalNum = extractCrewNumber(s);
+      const rmk = s.match(/RMK:\s*([^)]+)/i);
+      if (rmk) {
+        const shortRmk = rmk[1].replace(/\s*CKPT/g, 'CK').replace(/\s*CABIN/g, 'CB').replace(/\s+/g, '');
+        return `${totalNum}(${shortRmk})`;
+      }
+      const ck = s.match(/(\d+)\s*CKPT.*?(\d+)\s*(?:CAB|FA)/);
+      if (ck) return `${ck[1]}CK+${ck[2]}FA`;
       const cr = s.match(/^0?(\d+)\s*CREW$/);
       if (cr) return `${cr[1]} CRW`;
       return s;
@@ -1522,16 +1720,19 @@
         msg.push('_Belum ada jadwal DROP_');
       } else {
         let dropCrew = 0;
+        const fltWidth = Math.min(8, Math.max(3, ...dropRows.map(r => (r.flight || '').length)));
+        const fltHdr = padCell('Flt', fltWidth);
+        const fltDash = '-'.repeat(fltWidth);
         let tbl = [];
-        tbl.push('No|Flt|Jam  |Crew  |Driver');
-        tbl.push('--+---+-----+------+--------');
+        tbl.push(`No|${fltHdr}|Jam  |Crew  |Driver`);
+        tbl.push(`--+${fltDash}+-----+------+--------`);
         dropRows.forEach((r, i) => {
           dropCrew += extractCrewNumber(r.crewRon);
           tbl.push(
-            `${padCell(i + 1, 2)}|${padCell(r.flight, 3)}|${padCell(r.jam, 5)}|${padCell(compactCrewForWa(r.crewRon), 6)}|${(r.driver || '-').slice(0, 10)}`
+            `${padCell(i + 1, 2)}|${padCell(r.flight, fltWidth)}|${padCell(r.jam, 5)}|${padCell(compactCrewForWa(r.crewRon), 6)}|${(r.driver || '-').slice(0, 10)}`
           );
         });
-        tbl.push('--+---+-----+------+--------');
+        tbl.push(`--+${fltDash}+-----+------+--------`);
         tbl.push(`TOTAL: ${dropCrew} CREW`);
         msg.push('```');
         msg.push(...tbl);
@@ -1546,8 +1747,8 @@
       } else {
         let pickupCrew = 0;
         let tbl = [];
-        tbl.push('No|Flight    |Route  |Jam  |Crew');
-        tbl.push('--+----------+-------+-----+-------');
+        tbl.push('No|Flight    |Route  |STA  |Crew');
+        tbl.push('--+----------+-------+-----+----------');
         pickupRows.forEach((r, i) => {
           pickupCrew += extractCrewNumber(r.crewRon);
           tbl.push(
@@ -1557,7 +1758,7 @@
             tbl.push(`  └ Drv: ${r.driver}`);
           }
         });
-        tbl.push('--+----------+-------+-----+-------');
+        tbl.push('--+----------+-------+-----+----------');
         tbl.push(`TOTAL: ${pickupCrew} CREW`);
         msg.push('```');
         msg.push(...tbl);
@@ -1569,12 +1770,12 @@
     }
 
     // =========================================
-    // BAGIKAN GAMBAR TABEL (PNG) KE WHATSAPP
+    // BAGIKAN GAMBAR TABEL (PNG) KE WHATSAPP DENGAN WARNA MASKAPAI DI DROP & PICK UP
     // =========================================
     function renderTransportTableToCanvas() {
-      const W = 980;
+      const W = 1080;
       const padX = 28;
-      const rowH = 34;
+      const rowH = 38;
       const dropDisplayCount = Math.max(dropRows.length, 1);
       const pickupDisplayCount = Math.max(pickupRows.length, 1);
 
@@ -1611,7 +1812,8 @@
       let curY = 108;
       const tableW = W - padX * 2;
 
-      const dropCols = [60, 170, 140, 270, tableW - (60 + 170 + 140 + 270)];
+      // TABEL 1: DROP (DENGAN WARNA MASKAPAI)
+      const dropCols = [60, 175, 145, 300, tableW - (60 + 175 + 145 + 300)];
       drawCell(padX, curY, tableW, rowH, 'DROP', '#1e293b', '#ffffff', true);
       curY += rowH;
 
@@ -1630,10 +1832,12 @@
       } else {
         dropRows.forEach((r, idx) => {
           totalDropCrew += extractCrewNumber(r.crewRon);
+          const theme = getAirlineTheme(r.flight, true);
           const vals = [idx + 1, r.flight, r.jam, r.crewRon, r.driver];
           cx = padX;
           vals.forEach((v, ci) => {
-            drawCell(cx, curY, dropCols[ci], rowH, v, idx % 2 === 0 ? '#ffffff' : '#f8fafc', ci === 2 ? '#d95a0e' : '#0f172a', ci === 2);
+            const textColor = ci === 2 ? theme.timeFg : theme.fg;
+            drawCell(cx, curY, dropCols[ci], rowH, v, theme.bg, textColor, true);
             cx += dropCols[ci];
           });
           curY += rowH;
@@ -1644,11 +1848,12 @@
       drawCell(padX + dropCols[0] + dropCols[1] + dropCols[2] + dropCols[3], curY, dropCols[4], rowH, '', '#fff3eb', '#0f172a', true);
       curY += rowH + 34;
 
-      const puCols = [55, 160, 135, 140, 220, tableW - (55 + 160 + 135 + 140 + 220)];
+      // TABEL 2: PICK UP (DENGAN WARNA MASKAPAI)
+      const puCols = [55, 165, 130, 145, 315, tableW - (55 + 165 + 130 + 145 + 315)];
       drawCell(padX, curY, tableW, rowH, 'PICK UP', '#0369a1', '#ffffff', true);
       curY += rowH;
 
-      const puHeaders = ['NO', 'FLIGHT NO', 'ROUTE', 'ARRIVAL (LOCAL)', 'TOTAL CREW RON', 'DRIVER'];
+      const puHeaders = ['NO', 'FLIGHT NO', 'ROUTE', 'ARRIVAL / STA', 'TOTAL CREW RON', 'DRIVER'];
       cx = padX;
       puHeaders.forEach((hText, idx) => {
         drawCell(cx, curY, puCols[idx], rowH, hText, '#f1f5f9', '#0f172a', true);
@@ -1663,10 +1868,12 @@
       } else {
         pickupRows.forEach((r, idx) => {
           totalPuCrew += extractCrewNumber(r.crewRon);
+          const theme = getAirlineTheme(r.flight, true);
           const vals = [idx + 1, r.flight, r.route, r.jam, r.crewRon, r.driver];
           cx = padX;
           vals.forEach((v, ci) => {
-            drawCell(cx, curY, puCols[ci], rowH, v, idx % 2 === 0 ? '#ffffff' : '#f8fafc', ci === 3 ? '#0284c7' : '#0f172a', ci === 3);
+            const textColor = ci === 3 ? theme.timeFg : theme.fg;
+            drawCell(cx, curY, puCols[ci], rowH, v, theme.bg, textColor, true);
             cx += puCols[ci];
           });
           curY += rowH;
@@ -1724,7 +1931,7 @@
       lines.push(`TOTAL\t\t\t${dropCrew} CREW\t`);
       lines.push('');
       lines.push('PICK UP');
-      lines.push('NO\tFLIGHT NO\tROUTE\tARRIVAL (LOCAL TIME)\tTOTAL CREW RON\tDRIVER');
+      lines.push('NO\tFLIGHT NO\tROUTE\tARRIVAL / STA (LOCAL TIME)\tTOTAL CREW RON\tDRIVER');
       let pickupCrew = 0;
       pickupRows.forEach((r, i) => { pickupCrew += extractCrewNumber(r.crewRon); lines.push(`${i+1}\t${r.flight}\t${r.route}\t${r.jam}\t${r.crewRon}\t${r.driver}`); });
       lines.push(`TOTAL\t\t\t\t${pickupCrew} CREW\t`);
@@ -1746,7 +1953,7 @@
       csv.push(`TOTAL,,,"${dropCrew} CREW",""`);
       csv.push('');
       csv.push('PICK UP');
-      csv.push('NO,FLIGHT NO,ROUTE,ARRIVAL (LOCAL TIME),TOTAL CREW RON,DRIVER');
+      csv.push('NO,FLIGHT NO,ROUTE,ARRIVAL / STA (LOCAL TIME),TOTAL CREW RON,DRIVER');
       let pickupCrew = 0;
       pickupRows.forEach((r, i) => { pickupCrew += extractCrewNumber(r.crewRon); csv.push(`${i+1},"${r.flight}","${r.route}","${r.jam}","${r.crewRon}","${r.driver}"`); });
       csv.push(`TOTAL,,,,"${pickupCrew} CREW",""`);
